@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · ,vanity  ·  /vanity
 // <code>            is a vanity invite code in use?     (captcha first)
 // list              released vanity codes the bot has seen
@@ -86,7 +86,7 @@ module.exports = makeCommand({
   category: 'utility', fallback: 'check', bare: 'list', help: 'vanity',
   usage: 'vanity <code|list|watch|unwatch|watching>',
   subs: [
-    { name: 'check', aliases: ['c'], desc: 'Check if a vanity code is in use', arg: 'code', argDesc: 'The code, e.g. paw', run: gated(check) },
+    { name: 'check', aliases: ['c'], desc: 'Check if a vanity code is in use', arg: 'code', argDesc: 'The code, e.g. seki', run: gated(check) },
     { name: 'list', aliases: ['dropped'], desc: 'Browse released vanity codes', run: list },
     { name: 'watch', desc: 'Get a DM when a vanity code frees up', arg: 'code', argDesc: 'The code to watch', run: watch },
     { name: 'unwatch', desc: 'Stop watching a vanity code', arg: 'code', argDesc: 'The code', run: unwatch },

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — presence: ONE custom activity, set once, never rotated.
 // Edit `STATUS.text` in src/settings/index.js (or the ACTIVITY_TEXT env var). The only token is {prefix}.
 // The mobile icon is not touched here: it comes from services/gateway.js and stays exactly as it was.
@@ -6,7 +6,7 @@
 const { ActivityType } = require('discord.js');
 const config = require('../settings');
 
-const FALLBACK = '{prefix}help ♡ paw';
+const FALLBACK = '{prefix}help ♡ Seki';
 
 const fill = (template) => String(template || FALLBACK).replace(/\{prefix\}/g, config.PREFIX).slice(0, 128);
 

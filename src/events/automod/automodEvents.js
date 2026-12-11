@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { PermissionFlagsBits } = require('discord.js');
 const { AutomodConfig, AutomodWhitelist, ModLog, Warn, GuardSettings } = require('../../database/schemas');

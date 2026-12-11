@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Family — pure relationship logic over a snapshot.
 // snapshot = {
 // people:   Set<userId>

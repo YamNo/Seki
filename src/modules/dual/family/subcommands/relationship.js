@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const engine = require('../../../../services/family/engine');
 const cards = require('../../../../services/family/cards');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — help engine.
 // `registry` holds the raw command data; CATEGORIES groups it into five
 // modules. The whole menu is ONE container. Home: banner, tagline, links,
@@ -174,7 +174,7 @@ const registry = {
   game: {
     title: 'Game Commands',
     commands: [
-      { name: '/game tictactoe [opponent]',  description: 'Three in a row wins. Leave the opponent empty to play paw' },
+      { name: '/game tictactoe [opponent]',  description: 'Three in a row wins. Leave the opponent empty to play Seki' },
       { name: '/game connect4 [opponent]',   description: 'Drop discs and line up four' },
       { name: '/game rps [opponent]',        description: 'Rock paper scissors, best of 3' },
       { name: '/game quickdraw <opponent>',  description: 'Press shoot first, but not before the signal' },

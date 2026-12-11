@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — ,close is a shortcut for `ticket close` (works inside ticket channels).
 
 module.exports = {

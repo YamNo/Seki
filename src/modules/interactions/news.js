@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { SlashCommandBuilder } = require('discord.js');
 const { openNews } = require('../../services/newsBrowser');

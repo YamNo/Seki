@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · music · playlist
 // /playlist create|save|load|append|list|delete|rename|share|import|add|remove|tracks
 // ,playlist <sub> <name> [| extra]
@@ -135,7 +135,7 @@ const handlers = {
         const p = await find(ctx.user.id, name);
         if (!p) return ctx.fail(`playlist **${name}** not found`);
         if (!p.shareCode) {
-            p.shareCode = `PAW-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
+            p.shareCode = `SEKI-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
             await p.save();
         }
         return ctx.respond(ui.statusPayload(`${E.success} | share code for **${safeTitle(p.name)}**: \`${p.shareCode}\`\nanyone can use \`playlist import ${p.shareCode}\` to copy it`));

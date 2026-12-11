@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const ui = require('../../../services/ui');
 const restart = require('../../../services/restart');

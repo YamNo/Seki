@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Snapshot — read a server into a plain object (roles, channels, settings, icon, banner, emojis).
 
 const { ChannelType } = require('discord.js');

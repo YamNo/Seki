@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { note, panel, COLOR } = require('../../../../services/family/views');
 

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — timezone: save your own, look at anyone else's.
 // timezone                 your local time
 // timezone @user           their local time

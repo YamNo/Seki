@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { Events } = require('discord.js');
 const { J2CConfig, TempChannel } = require('../database/schemas');

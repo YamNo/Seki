@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · new-post alerts for YouTube, Reddit, Instagram, TikTok and X. Checks every minute which platforms are due.
 
 const { PermissionFlagsBits, MessageFlags, Events, MediaGalleryBuilder, MediaGalleryItemBuilder } = require('discord.js');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — per-server bot customisation (accent colour, bio, name style, …)
 
 const { DataTypes } = require('sequelize');

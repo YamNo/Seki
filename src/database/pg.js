@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { Pool } = require('pg');
 const db = require('./connection');

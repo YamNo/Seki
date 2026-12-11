@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Jail — per-server setup: the jailed role and the jail channel.
 
 const { DataTypes } = require('sequelize');

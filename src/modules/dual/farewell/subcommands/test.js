@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const emojis = require('../../../../services/emojiMap');
 const {

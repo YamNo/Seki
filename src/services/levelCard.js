@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · rank card. Avatar, level and rank on the right, a plain progress bar, and three small stats.
 // The accent colour is the one the member picked for their profile card.
 
@@ -34,7 +34,7 @@ async function renderRank(o) {
 
     ctx.save();
     U.rr(ctx, 0, 0, W, H, 26); ctx.clip();
-    K.page(ctx, W, H, { top: T.top, bottom: T.bottom, art: avatar, light: !T.dark, tagLeft: 'paw / rank', tagRight: 'level up' });
+    K.page(ctx, W, H, { top: T.top, bottom: T.bottom, art: avatar, light: !T.dark, tagLeft: 'seki / rank', tagRight: 'level up' });
     ctx.restore();
 
     // avatar: a plain circle

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 function containsMention(text) {
     if (!text) return false;

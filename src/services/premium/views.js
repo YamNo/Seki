@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Premium — Components V2 containers. Small `-#` lines, **bold** labels, `>` blocks and `-` lists.
 // The icons are custom emojis from services/emojiMap (premium, premium_server, premium_user, premium_branding);
 // while those are not filled in the cards simply show no icon.
@@ -91,7 +91,7 @@ function overview(guild, status, { canTrial, isOwner, mine }) {
     const userState = mine?.user?.active ? short(mine.user) : mine?.viaServer ? 'active through your server ♡' : 'not active';
     const brandState = mine?.branding?.active ? short(mine.branding) : status?.active ? 'included with server premium' : 'not active';
     const lines = [
-        `### ${gem()}paw premium`,
+        `### ${gem()}Seki premium`,
         '-# pick only what you need ~',
         `> **server** · ${P.perks.embeds.premium} embeds & containers, extra welcome channels, own avatar, banner & bio${guild ? `\n> -# ${short(status)}` : ''}`,
         `> **user** · ${P.perks.children.premium} family children, ${P.perks.economy.premium}x economy, no captcha, more snapshots\n> -# ${userState}`,
@@ -186,7 +186,7 @@ function customizeLocked({ prefix = config.PREFIX, canTrial = false } = {}) {
     const star = gem() || '⭐ ';
     const body = [
         `${star}**bot customization** is a **premium-only** feature ♡`,
-        `**paw premium**: your own bot name, avatar, banner, bio and name style in this server, more saved embeds and containers, extra welcome channels and more. run \`${prefix}premium\` to buy.`,
+        `**Seki premium**: your own bot name, avatar, banner, bio and name style in this server, more saved embeds and containers, extra welcome channels and more. run \`${prefix}premium\` to buy.`,
     ];
     const c = box().setAccentColor(LAVENDER);
     c.addTextDisplayComponents(ui.text(body[0]));
@@ -320,7 +320,7 @@ async function nudge(ctx, { plan = 'server', topic, line }) {
         const c = box()
             .addTextDisplayComponents(ui.text(`### ${g}${NUDGE_TITLES[topic] ?? 'unlock more with premium'}`))
             .addTextDisplayComponents(ui.text(line))
-            .addTextDisplayComponents(ui.text(`${g}run \`${slash ? '/' : config.PREFIX}premium\`${BUY_URL ? ` or visit ${BUY_URL}` : ''}.\n-# thank you for helping paw grow ♡`));
+            .addTextDisplayComponents(ui.text(`${g}run \`${slash ? '/' : config.PREFIX}premium\`${BUY_URL ? ` or visit ${BUY_URL}` : ''}.\n-# thank you for helping Seki grow ♡`));
         if (BUY_URL) c.addActionRowComponents(ui.row(ui.link('get premium', BUY_URL)));
         if (slash) {
             if (!ctx.deferred && !ctx.replied) return;

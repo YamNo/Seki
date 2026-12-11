@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · /confess: send an anonymous confession to the server's confession channel.
 
 const { SlashCommandBuilder } = require('discord.js');

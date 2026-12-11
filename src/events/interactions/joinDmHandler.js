@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · join DM panel. jdm:<action>
 
 const { ActionRowBuilder, ModalBuilder, TextInputBuilder, TextInputStyle, MessageFlags } = require('discord.js');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · builds a member's profile: the card image and the small container around it.
 
 const { AttachmentBuilder, MessageFlags, MediaGalleryBuilder, MediaGalleryItemBuilder } = require('discord.js');

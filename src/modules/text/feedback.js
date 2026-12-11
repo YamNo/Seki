@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · ,feedback  setup · panel · stats · config · reset   (also /feedback)
 
 const F = require('../../services/feedback');

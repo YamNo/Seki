@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Family — canvas cards (@napi-rs/canvas). Every function returns a PNG Buffer.
 // pairCard (proposal / married / adopted / relationship) · profileCard · treeCard
 // Look: quiet charcoal panels with dusty rose and sand accents, Gloock serif headlines, Outfit for UI text,
@@ -51,7 +51,7 @@ function rule(ctx, x1, x2, y, { color = C.line, orn = null, ornColor = C.gold } 
 
 /** Page: soft charcoal gradient, a hairline frame with small corner ticks. */
 function backdrop(ctx, w, h, { glowA = C.rose } = {}) {
-    K.page(ctx, w, h, { top: '#2b2027', bottom: '#0d090c', tagLeft: 'paw / family', tagRight: 'paw', radius: 36 });
+    K.page(ctx, w, h, { top: '#2b2027', bottom: '#0d090c', tagLeft: 'seki / family', tagRight: 'seki', radius: 36 });
 }
 
 /** Round avatar with one hairline ring set off from it. Falls back to an initial on a quiet disc. */
@@ -302,7 +302,7 @@ function placeTree(u, left, level) {
 function flatten(u, out = []) { out.push(u); u.kids.forEach((k) => flatten(k, out)); return out; }
 
 /**
- * S = engine snapshot, users = Map(id → { name, avatar }), target = focus id, title = e.g. "cosmin's Family"
+ * S = engine snapshot, users = Map(id → { name, avatar }), target = focus id, title = e.g. "yamno's Family"
  */
 async function treeCard({ S, users, target, title = 'Family Tree' } = {}) {
     const root = buildTree(S, target);

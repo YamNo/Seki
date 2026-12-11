@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — honeypot: watch the trap channel.
 
 const { Events } = require('discord.js');

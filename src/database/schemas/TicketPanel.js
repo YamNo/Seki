@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — ticket panels.
 // One row per panel ("support", "billing" …). A server can have several, each with
 // its own channel, roles, options, automation and messages. Everything configurable

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : help
 
 const { SlashCommandBuilder } = require('discord.js');

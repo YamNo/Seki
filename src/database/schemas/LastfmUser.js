@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Last.fm: which Last.fm account a Discord user linked.
 
 const { DataTypes } = require('sequelize');

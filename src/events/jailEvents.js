@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — jail: keep jailed people jailed (rejoin), protect new channels, release when time is up.
 
 const { Events } = require('discord.js');

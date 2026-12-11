@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Captcha verification — per-server setup.
 
 const { DataTypes } = require('sequelize');

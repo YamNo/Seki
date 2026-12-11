@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — Seki</title>
+<meta name="description" content="Seki documentation: getting started, commands, premium and troubleshooting.">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Seki home">
+      <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+      <span>Seki</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#features" data-i18n="nav.features">Features</a>
+      <a href="index.html#commands" data-i18n="nav.commands">Commands</a>
+      <a href="premium.html" data-i18n="nav.premium">Premium</a>
+      <a href="docs.html" class="active" data-i18n="nav.docs">Docs</a>
+      <a href="account.html" data-i18n="nav.account">Account</a>
+      <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <a class="btn btn-primary" data-link="invite" href="#" target="_blank" rel="noopener" data-i18n="nav.add">Add to Discord</a>
+    </div>
+  </div>
+</header>
+
+<main class="legal wrap">
+  <span class="eyebrow" data-i18n="docs.kicker">Documentation</span>
+  <h1 data-i18n="docs.title">Seki documentation</h1>
+  <p class="meta" data-i18n="docs.meta">Getting started, commands and premium</p>
+  <p class="intro" data-i18n="docs.intro">Everything you need to invite Seki, find a command and get help. No website login is required — most settings live in Discord.</p>
+
+  <div class="legal-layout">
+    <aside class="toc" aria-label="On this page">
+      <h2 data-i18n="docs.toc.title">On this page</h2>
+      <a href="#start" data-i18n="docs.toc.start">Getting started</a>
+      <a href="#commands" data-i18n="docs.toc.commands">Commands</a>
+      <a href="#premium" data-i18n="docs.toc.premium">Premium</a>
+      <a href="#account" data-i18n="docs.toc.account">Account</a>
+      <a href="#troubleshooting" data-i18n="docs.toc.troubleshooting">Troubleshooting</a>
+    </aside>
+
+    <article class="legal-body">
+      <section id="start">
+        <h2 data-i18n="docs.start.h">1. Getting started</h2>
+        <p data-i18n="docs.start.p">Invite Seki, then use the default prefix <code>,</code> or slash commands. Most features are ready as soon as the bot joins your server.</p>
+        <ul>
+          <li data-i18n="docs.start.l1">Invite the bot with the <strong>Add to Discord</strong> button.</li>
+          <li data-i18n="docs.start.l2">Use <code>,help</code> or <code>/help</code> to browse every command.</li>
+          <li data-i18n="docs.start.l3">Change the prefix per server if you prefer something else.</li>
+          <li data-i18n="docs.start.l4">Pick your language with <code>/language</code> or <code>,language</code>.</li>
+          <li data-i18n="docs.start.l5">Some security features need extra permissions such as View Audit Log and Manage Roles.</li>
+        </ul>
+        <div class="doc-callout" data-i18n="docs.start.callout">Tip: slash commands show descriptions and autocomplete, so you do not have to remember every argument.</div>
+      </section>
+
+      <section id="commands">
+        <h2 data-i18n="docs.commands.h">2. Commands</h2>
+        <p data-i18n="docs.commands.p">A quick reference. Open <code>,help</code> or <code>/help</code> for the full list and the exact arguments.</p>
+
+        <h3 data-i18n="docs.commands.moderation">Moderation &amp; security</h3>
+        <div class="cmd-grid">
+          <div class="cmd-card"><code>/antinuke</code><p data-i18n="docs.cmd.antinuke">Configure antinuke and server protection.</p></div>
+          <div class="cmd-card"><code>/automod</code><p data-i18n="docs.cmd.automod">Set up automatic moderation rules.</p></div>
+          <div class="cmd-card"><code>/purge</code><p data-i18n="docs.cmd.purge">Delete messages in bulk.</p></div>
+        </div>
+
+        <h3 data-i18n="docs.commands.community">Community</h3>
+        <div class="cmd-grid">
+          <div class="cmd-card"><code>/rank</code><p data-i18n="docs.cmd.rank">View a member’s level card.</p></div>
+          <div class="cmd-card"><code>/profile</code><p data-i18n="docs.cmd.profile">Open a member profile card.</p></div>
+          <div class="cmd-card"><code>/giveaway</code><p data-i18n="docs.cmd.giveaway">Create and manage giveaways.</p></div>
+        </div>
+
+        <h3 data-i18n="docs.commands.economy">Economy &amp; games</h3>
+        <div class="cmd-grid">
+          <div class="cmd-card"><code>/balance</code><p data-i18n="docs.cmd.balance">Check your wallet and bank.</p></div>
+          <div class="cmd-card"><code>/daily</code><p data-i18n="docs.cmd.daily">Claim your daily reward.</p></div>
+          <div class="cmd-card"><code>/stocks</code><p data-i18n="docs.cmd.stocks">Buy, sell and track shares.</p></div>
+        </div>
+
+        <h3 data-i18n="docs.commands.music">Music</h3>
+        <div class="cmd-grid">
+          <div class="cmd-card"><code>/play</code><p data-i18n="docs.cmd.play">Play a track or playlist in voice.</p></div>
+          <div class="cmd-card"><code>/queue</code><p data-i18n="docs.cmd.queue">See what is playing next.</p></div>
+          <div class="cmd-card"><code>/lyrics</code><p data-i18n="docs.cmd.lyrics">Show synced lyrics.</p></div>
+        </div>
+
+        <h3 data-i18n="docs.commands.utility">Utility &amp; lookups</h3>
+        <div class="cmd-grid">
+          <div class="cmd-card"><code>/serverstats</code><p data-i18n="docs.cmd.serverstats">View server analytics.</p></div>
+          <div class="cmd-card"><code>/ai</code><p data-i18n="docs.cmd.ai">Chat with Seki AI.</p></div>
+          <div class="cmd-card"><code>/reminder</code><p data-i18n="docs.cmd.reminder">Set a reminder.</p></div>
+        </div>
+      </section>
+
+      <section id="premium">
+        <h2 data-i18n="docs.premium.h">3. Premium</h2>
+        <p data-i18n="docs.premium.p">Premium adds custom branding, more saved panels, extra welcome channels, a bigger family and stronger economy rewards. Server Premium includes User Premium for its owner.</p>
+        <ul>
+          <li data-i18n="docs.premium.l1">Compare the three plans on the Premium page.</li>
+          <li data-i18n="docs.premium.l2">Pay with PayPal for English or QRIS for Indonesian.</li>
+          <li data-i18n="docs.premium.l3">Activate the plan with <code>/premium</code>.</li>
+        </ul>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="premium.html" data-i18n="docs.premium.cta">View plans</a>
+          <a class="btn" href="checkout.html" data-i18n="nav.checkout">Checkout</a>
+        </div>
+      </section>
+
+      <section id="account">
+        <h2 data-i18n="docs.account.h">4. Account</h2>
+        <p data-i18n="docs.account.p">You do not need a website login. Account and server settings are updated through Discord commands.</p>
+        <ul>
+          <li data-i18n="docs.account.l1"><code>/profileedit</code> — change your profile card details.</li>
+          <li data-i18n="docs.account.l2"><code>/settings</code> — language, timezone, birthday and privacy.</li>
+          <li data-i18n="docs.account.l3"><code>/language</code> — switch your language.</li>
+          <li data-i18n="docs.account.l4"><code>/premium</code> — view and manage premium.</li>
+        </ul>
+        <div class="doc-actions">
+          <a class="btn" href="account.html" data-i18n="docs.account.cta">Manage account</a>
+        </div>
+      </section>
+
+      <section id="troubleshooting">
+        <h2 data-i18n="docs.troubleshooting.h">5. Troubleshooting</h2>
+        <h3 data-i18n="docs.troubleshooting.q1">Music is not playing.</h3>
+        <p data-i18n="docs.troubleshooting.a1">Make sure the Lavalink node is online, then join a voice channel and use <code>/play</code>. The rest of the bot works even when music is offline.</p>
+        <h3 data-i18n="docs.troubleshooting.q2">A command says I need permissions.</h3>
+        <p data-i18n="docs.troubleshooting.a2">Grant the permissions listed by the command, or ask a server admin to run it for you.</p>
+        <h3 data-i18n="docs.troubleshooting.q3">I want my data deleted.</h3>
+        <p data-i18n="docs.troubleshooting.a3">Join the support server and request deletion. See the Privacy Policy for details.</p>
+        <div class="doc-actions">
+          <a class="btn" data-link="support" href="#" target="_blank" rel="noopener" data-i18n="nav.support">Support server</a>
+          <a class="btn" href="privacy.html" data-i18n="legal.privacy">Privacy Policy</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Seki home">
+          <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+          <span>Seki</span>
+        </a>
+        <p data-i18n="footer.tagline">Your all-in-one Discord bot for seamless server management and community engagement.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4 data-i18n="footer.bot">Bot</h4>
+          <a data-link="invite" href="#" target="_blank" rel="noopener" data-i18n="nav.add">Add to Discord</a>
+          <a data-link="support" href="#" target="_blank" rel="noopener" data-i18n="nav.support">Support server</a>
+          <a href="index.html#features" data-i18n="nav.features">Features</a>
+          <a href="index.html#commands" data-i18n="nav.commands">Commands</a>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="footer.premium">Premium</h4>
+          <a href="premium.html#plans" data-i18n="nav.plans">Plans</a>
+          <a href="premium.html#compare" data-i18n="nav.compare">Compare perks</a>
+          <a href="checkout.html" data-i18n="nav.checkout">Checkout</a>
+          <a href="index.html#vote" data-i18n="nav.vote">Vote</a>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="footer.resources">Resources</h4>
+          <a href="docs.html" data-i18n="nav.docs">Docs</a>
+          <a href="account.html" data-i18n="nav.account">Account</a>
+          <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+          <a href="index.html" data-i18n="nav.backhome">Back to home</a>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="footer.legal">Legal</h4>
+          <a href="privacy.html" data-i18n="legal.privacy">Privacy Policy</a>
+          <a href="terms.html" data-i18n="legal.terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="footer.rights">© 2026 Seki. All rights reserved.</span>
+      <span data-i18n="footer.dev">Developed by yamno</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const LINKS = {
+    invite: "https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands",
+    support: "https://discord.gg/YOUR_INVITE"
+  };
+
+  const ID = {
+    "nav.features": "Fitur",
+    "nav.commands": "Perintah",
+    "nav.premium": "Premium",
+    "nav.docs": "Dokumentasi",
+    "nav.account": "Akun",
+    "nav.faq": "FAQ",
+    "nav.add": "Tambahkan ke Discord",
+    "nav.support": "Server dukungan",
+    "nav.plans": "Paket",
+    "nav.compare": "Bandingkan benefit",
+    "nav.checkout": "Checkout",
+    "nav.vote": "Vote",
+    "nav.backhome": "Kembali ke beranda",
+    "footer.bot": "Bot",
+    "footer.premium": "Premium",
+    "footer.resources": "Sumber daya",
+    "footer.legal": "Legal",
+    "footer.tagline": "Bot Discord serba bisa untuk manajemen server dan komunitas yang mulus.",
+    "footer.rights": "© 2026 Seki. Hak cipta dilindungi.",
+    "footer.dev": "Dikembangkan oleh yamno",
+    "legal.privacy": "Kebijakan Privasi",
+    "legal.terms": "Syarat Layanan",
+    "docs.kicker": "Dokumentasi",
+    "docs.title": "Dokumentasi Seki",
+    "docs.meta": "Mulai, perintah, dan premium",
+    "docs.intro": "Semua yang kamu butuhkan untuk mengundang Seki, menemukan perintah, dan mendapatkan bantuan. Tidak perlu login website — sebagian besar pengaturan ada di Discord.",
+    "docs.toc.title": "Di halaman ini",
+    "docs.toc.start": "Mulai",
+    "docs.toc.commands": "Perintah",
+    "docs.toc.premium": "Premium",
+    "docs.toc.account": "Akun",
+    "docs.toc.troubleshooting": "Troubleshooting",
+    "docs.start.h": "1. Mulai",
+    "docs.start.p": "Undang Seki, lalu gunakan prefix default <code>,</code> atau slash command. Sebagian besar fitur langsung siap setelah bot masuk ke servermu.",
+    "docs.start.l1": "Undang bot dengan tombol <strong>Tambahkan ke Discord</strong>.",
+    "docs.start.l2": "Gunakan <code>,help</code> atau <code>/help</code> untuk melihat semua perintah.",
+    "docs.start.l3": "Ubah prefix per server jika ingin format lain.",
+    "docs.start.l4": "Pilih bahasa dengan <code>/language</code> atau <code>,language</code>.",
+    "docs.start.l5": "Beberapa fitur keamanan memerlukan izin tambahan seperti View Audit Log dan Manage Roles.",
+    "docs.start.callout": "Tips: slash command menampilkan deskripsi dan autocomplete, jadi kamu tidak perlu menghafal semua argumen.",
+    "docs.commands.h": "2. Perintah",
+    "docs.commands.p": "Referensi singkat. Buka <code>,help</code> atau <code>/help</code> untuk daftar lengkap dan argumen yang tepat.",
+    "docs.commands.moderation": "Moderasi & keamanan",
+    "docs.commands.community": "Komunitas",
+    "docs.commands.economy": "Ekonomi & game",
+    "docs.commands.music": "Musik",
+    "docs.commands.utility": "Utilitas & lookup",
+    "docs.cmd.antinuke": "Atur antinuke dan perlindungan server.",
+    "docs.cmd.automod": "Atur aturan moderasi otomatis.",
+    "docs.cmd.purge": "Hapus pesan secara massal.",
+    "docs.cmd.rank": "Lihat kartu level member.",
+    "docs.cmd.profile": "Buka kartu profil member.",
+    "docs.cmd.giveaway": "Buat dan kelola giveaway.",
+    "docs.cmd.balance": "Cek dompet dan bankmu.",
+    "docs.cmd.daily": "Ambil reward harian.",
+    "docs.cmd.stocks": "Beli, jual, dan pantau saham.",
+    "docs.cmd.play": "Putar track atau playlist di voice.",
+    "docs.cmd.queue": "Lihat antrean berikutnya.",
+    "docs.cmd.lyrics": "Tampilkan lirik sinkron.",
+    "docs.cmd.serverstats": "Lihat analitik server.",
+    "docs.cmd.ai": "Chat dengan AI Seki.",
+    "docs.cmd.reminder": "Pasang pengingat.",
+    "docs.premium.h": "3. Premium",
+    "docs.premium.p": "Premium menambahkan branding kustom, lebih banyak panel tersimpan, channel welcome tambahan, family lebih besar, dan bonus ekonomi lebih kuat. Server Premium termasuk User Premium untuk pemiliknya.",
+    "docs.premium.l1": "Bandingkan tiga paket di halaman Premium.",
+    "docs.premium.l2": "Bayar dengan PayPal untuk bahasa Inggris atau QRIS untuk bahasa Indonesia.",
+    "docs.premium.l3": "Aktifkan paket dengan <code>/premium</code>.",
+    "docs.premium.cta": "Lihat paket",
+    "docs.account.h": "4. Akun",
+    "docs.account.p": "Tidak perlu login website. Pengaturan akun dan server diperbarui melalui perintah Discord.",
+    "docs.account.l1": "<code>/profileedit</code> — ubah detail kartu profilmu.",
+    "docs.account.l2": "<code>/settings</code> — bahasa, zona waktu, ulang tahun, dan privasi.",
+    "docs.account.l3": "<code>/language</code> — ganti bahasa.",
+    "docs.account.l4": "<code>/premium</code> — lihat dan kelola premium.",
+    "docs.account.cta": "Kelola akun",
+    "docs.troubleshooting.h": "5. Troubleshooting",
+    "docs.troubleshooting.q1": "Musik tidak mau diputar.",
+    "docs.troubleshooting.a1": "Pastikan node Lavalink online, lalu masuk voice channel dan gunakan <code>/play</code>. Fitur lain tetap berjalan meski musik offline.",
+    "docs.troubleshooting.q2": "Perintah mengatakan saya butuh izin.",
+    "docs.troubleshooting.a2": "Berikan izin yang disebutkan perintah, atau minta admin server menjalankannya.",
+    "docs.troubleshooting.q3": "Saya ingin data saya dihapus.",
+    "docs.troubleshooting.a3": "Masuk ke server dukungan dan minta penghapusan. Lihat Kebijakan Privasi untuk detailnya."
+  };
+
+  const els = document.querySelectorAll("[data-i18n]");
+  const originals = new Map();
+  els.forEach((el) => originals.set(el, el.innerHTML));
+
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    els.forEach((el) => {
+      const key = el.dataset.i18n;
+      el.innerHTML = lang === "id" && ID[key] !== undefined ? ID[key] : originals.get(el);
+    });
+    document.title = lang === "id" ? "Dokumentasi — Seki" : "Documentation — Seki";
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", lang === "id"
+      ? "Dokumentasi Seki: mulai, perintah, premium, dan troubleshooting."
+      : "Seki documentation: getting started, commands, premium and troubleshooting.");
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      const on = btn.dataset.lang === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  document.querySelectorAll("[data-link]").forEach((el) => {
+    const target = LINKS[el.dataset.link];
+    if (target) el.href = target;
+  });
+
+  document.querySelectorAll("img[data-fallback]").forEach((img) => {
+    const drop = () => img.remove();
+    img.addEventListener("error", drop);
+    if (img.complete && !img.naturalWidth) drop();
+  });
+
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  if (new URLSearchParams(location.search).get("lang") === "id") applyLang("id");
+</script>
+</body>
+</html>

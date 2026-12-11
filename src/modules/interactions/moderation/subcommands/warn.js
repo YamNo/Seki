@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // /moderation warn — same rules as the prefix command
 
 const { PermissionFlagsBits } = require('discord.js');

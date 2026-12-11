@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Confessions: people who may no longer confess in a server.
 
 const { DataTypes } = require('sequelize');

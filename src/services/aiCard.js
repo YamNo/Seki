@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · AI reply cards: a titled container, a footer line (model · time · page) and ◀ ▶ Reply buttons.
 
 const { MessageFlags, ModalBuilder, TextInputBuilder, TextInputStyle, ActionRowBuilder,

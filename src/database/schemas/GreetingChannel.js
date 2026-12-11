@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Premium — extra welcome channels. Each one has its own message and its own auto-delete.
 
 const { DataTypes } = require('sequelize');

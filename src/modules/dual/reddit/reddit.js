@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · ,reddit  ·  /reddit   (data from SocialCrawl)
 
 const sc = require('../../../services/socialcrawl');

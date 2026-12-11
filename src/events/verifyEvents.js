@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · verification + join DM events.
 // join    Unverified role + captcha ping, then the join DM
 // leave   forget a pending member

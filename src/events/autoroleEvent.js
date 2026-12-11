@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : autoroleEvent
 // paw — hands out the configured autoroles when someone joins.
 

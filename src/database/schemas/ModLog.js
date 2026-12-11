@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : ModLog
 
 const { DataTypes } = require('sequelize');

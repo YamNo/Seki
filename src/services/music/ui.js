@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · music · UI
 // containers, status lines, now playing controls and the queue pages
 

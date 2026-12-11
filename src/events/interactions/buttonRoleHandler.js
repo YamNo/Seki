@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — handles clicks on button role panels (custom id `hbr:<roleId>`).
 
 const { MessageFlags } = require('discord.js');

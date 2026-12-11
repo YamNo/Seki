@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · music · lyrics lookup: lrclib -> lyrics.ovh -> Genius (optional)
 
 const config = require('../../settings');

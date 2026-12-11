@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · music · favorite
 
 const { SlashCommandBuilder } = require('discord.js');

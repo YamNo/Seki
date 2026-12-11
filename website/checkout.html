@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Seki Premium</title>
+<meta name="description" content="Checkout for Seki Premium. Choose Server, User or Branding, pick a payment method and finish securely.">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0709;
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #f7eef3;
+    --muted: #bda9b5;
+    --pink: #ff8fbc;
+    --pink-soft: #ffc7dd;
+    --lav: #b399ff;
+    --mint: #baffee;
+    --gold: #ffd9a0;
+    --max: 1140px;
+    --font: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--text);
+    background:
+      radial-gradient(1000px 600px at 8% -8%, rgba(255, 143, 188, 0.15), transparent 60%),
+      radial-gradient(900px 560px at 96% 4%, rgba(179, 153, 255, 0.13), transparent 62%),
+      radial-gradient(800px 600px at 50% 112%, rgba(186, 255, 238, 0.06), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+  ::selection { background: rgba(255, 143, 188, 0.28); color: #fff; }
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; position: relative; z-index: 1; }
+
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(11, 7, 9, 0.78); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -0.02em; font-size: 19px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(140deg, #ff9ec6, #8f6ae8); box-shadow: 0 8px 22px rgba(255, 143, 188, 0.22); font-size: 19px; font-weight: 800; color: #fff6fa; }
+  .brand-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a { padding: 9px 13px; border-radius: 10px; color: var(--muted); font-size: 14.5px; font-weight: 500; transition: color 160ms ease, background 160ms ease; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .lang { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: 600 12px/1 var(--mono); padding: 7px 9px; border-radius: 7px; cursor: pointer; transition: color 150ms ease, background 150ms ease; }
+  .lang button.active { background: rgba(255, 143, 188, 0.16); color: var(--pink-soft); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 13px; font: 600 15px/1 var(--font); letter-spacing: -0.01em; border: 1px solid transparent; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease; white-space: nowrap; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: linear-gradient(135deg, #ff9ec6, #d98ad0 52%, #8f6ae8); color: #1a0b13; font-weight: 700; box-shadow: 0 12px 30px rgba(255, 143, 188, 0.22); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(255, 143, 188, 0.3); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); }
+  .btn-sm { height: 40px; padding: 0 15px; border-radius: 11px; font-size: 14px; }
+  .btn-block { width: 100%; }
+
+  .head { padding: 54px 0 30px; }
+  .crumbs { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font: 400 11px/1 var(--mono); color: var(--muted); }
+  .crumbs a:hover { color: var(--pink-soft); }
+  .crumbs span { color: rgba(255, 255, 255, 0.25); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255, 143, 188, 0.32); background: rgba(255, 143, 188, 0.08); color: var(--pink-soft); font: 700 11px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 { margin: 18px 0 12px; font-size: clamp(38px, 6vw, 62px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; background: linear-gradient(120deg, #fff5f9 8%, #ffd0e2 42%, #ff8fbc 68%, #b399ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .head p { max-width: 680px; margin: 0; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
+  .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .steps-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+  .step-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--muted); font: 400 12px/1 var(--mono); }
+  .step-pill b { color: var(--pink-soft); font-weight: 700; }
+
+  .checkout-grid { display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 20px; align-items: start; padding-bottom: 40px; }
+  .panel { border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.018)); padding: 24px; }
+  .panel + .panel { margin-top: 14px; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+  .panel-head h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .panel-head span { font: 400 11px/1 var(--mono); color: rgba(247, 238, 243, 0.4); }
+
+  .choice { position: relative; display: block; border-radius: 15px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025); padding: 15px 16px; cursor: pointer; transition: border-color 160ms ease, background 160ms ease, transform 160ms ease; }
+  .choice + .choice { margin-top: 9px; }
+  .choice:hover { border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.04); }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice:has(input:checked) { border-color: rgba(255, 143, 188, 0.48); background: rgba(255, 143, 188, 0.07); }
+  .choice-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .choice-name { display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 600; }
+  .choice-price { font: 700 12px/1 var(--mono); color: var(--pink-soft); white-space: nowrap; }
+  .choice-desc { margin: 5px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .dot { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.3); flex: none; position: relative; transition: border-color 160ms ease, background 160ms ease; }
+  .choice:has(input:checked) .dot { border-color: var(--pink); background: rgba(255, 143, 188, 0.18); }
+  .choice:has(input:checked) .dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--pink); }
+
+  .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .pay-grid .choice { margin-top: 0; padding: 14px; }
+  .pay-name { font-size: 14.5px; font-weight: 600; }
+  .pay-note { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .pay-icon { width: 28px; height: 20px; display: grid; place-items: center; color: var(--pink-soft); }
+
+  .notice { display: none; margin-top: 14px; padding: 13px 15px; border-radius: 12px; border: 1px solid rgba(255, 217, 160, 0.35); background: rgba(255, 217, 160, 0.08); color: var(--gold); font-size: 13.5px; line-height: 1.55; }
+  .notice.show { display: block; }
+  .safe-note { margin: 12px 0 0; color: rgba(247, 238, 243, 0.45); font-size: 12.5px; line-height: 1.55; }
+
+  .summary { position: sticky; top: 92px; border-radius: 22px; padding: 1px; background: linear-gradient(150deg, rgba(255, 143, 188, 0.5), rgba(179, 153, 255, 0.24) 46%, rgba(255, 255, 255, 0.05)); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.4); }
+  .summary-inner { border-radius: 21px; background: radial-gradient(420px 240px at 50% 0%, rgba(255, 143, 188, 0.1), transparent 70%), #100a0e; padding: 24px; }
+  .summary h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .summary .caption { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .sum-plan { display: flex; align-items: center; gap: 11px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .sum-plan-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; background: rgba(255, 143, 188, 0.1); border: 1px solid rgba(255, 143, 188, 0.2); color: var(--pink-soft); font: 700 15px/1 var(--mono); }
+  .sum-plan-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .sum-plan-name { font-weight: 600; font-size: 15.5px; }
+  .sum-plan-desc { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .sum-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 9px; }
+  .sum-list li { display: flex; gap: 9px; align-items: flex-start; color: rgba(247, 238, 243, 0.76); font-size: 13.5px; line-height: 1.45; }
+  .sum-list svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--mint); }
+  .sum-rows { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 9px; }
+  .sum-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 13.5px; }
+  .sum-row b { color: var(--text); font-weight: 600; }
+  .sum-total { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text); font-size: 15px; }
+  .sum-total b { font-size: 20px; letter-spacing: -0.02em; }
+  .secure-badge { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(186, 255, 238, 0.18); background: rgba(186, 255, 238, 0.06); color: var(--mint); font: 400 11.5px/1.4 var(--mono); }
+  .secure-badge svg { width: 16px; height: 16px; flex: none; }
+  .pay-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .pay-pill { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); font: 400 10.5px/1 var(--mono); color: rgba(247, 238, 243, 0.65); }
+  .help-line { margin: 18px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+  .help-line a { color: var(--pink-soft); }
+
+  .section { padding: 54px 0 0; }
+  .section-head { max-width: 620px; margin-bottom: 28px; }
+  .kicker { font: 700 11px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 12px; }
+  h2.big { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { padding: 24px 22px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+  .step .n { font: 700 12px/1 var(--mono); color: var(--pink); letter-spacing: 0.16em; margin-bottom: 12px; }
+  .step h3 { margin: 0 0 7px; font-size: 16px; font-weight: 600; }
+  .step p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+  .faq { display: grid; gap: 9px; max-width: 860px; }
+  details { border: 1px solid var(--line); border-radius: 15px; background: rgba(255, 255, 255, 0.028); padding: 0 19px; transition: border-color 180ms ease, background 180ms ease; }
+  details:hover { border-color: rgba(255, 255, 255, 0.16); }
+  details[open] { border-color: rgba(255, 143, 188, 0.24); background: rgba(255, 255, 255, 0.04); }
+  summary { cursor: pointer; list-style: none; padding: 17px 0; font-weight: 500; font-size: 15.5px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 22px/1 var(--font); color: var(--pink); transition: transform 180ms ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 17px; color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 740px; }
+  details p a { color: var(--pink-soft); }
+
+  footer { margin-top: 78px; border-top: 1px solid var(--line); padding: 34px 0 42px; }
+  .foot-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 34px; flex-wrap: wrap; }
+  .foot-brand p { margin: 12px 0 0; color: var(--muted); font-size: 14px; max-width: 320px; }
+  .foot-links { display: flex; gap: 50px; flex-wrap: wrap; }
+  .foot-col h4 { margin: 0 0 11px; font: 700 10.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 238, 243, 0.45); }
+  .foot-col a { display: block; color: var(--muted); font-size: 14px; padding: 4px 0; transition: color 150ms ease; }
+  .foot-col a:hover { color: var(--pink-soft); }
+  .foot-bottom { margin-top: 30px; padding-top: 19px; border-top: 1px solid rgba(255, 255, 255, 0.055); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: rgba(247, 238, 243, 0.4); font-size: 12.5px; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 650ms cubic-bezier(.2,.7,.2,1), transform 650ms cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .checkout-grid { grid-template-columns: 1fr; }
+    .summary { position: static; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 34px); }
+    .nav-links { display: none; }
+    .nav-inner { height: 64px; }
+    .head { padding-top: 40px; }
+    .pay-grid { grid-template-columns: 1fr; }
+    .panel { padding: 19px; }
+    .foot-links { gap: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Seki home">
+      <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+      <span>Seki</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#commands">Commands</a>
+      <a href="premium.html">Premium</a>
+      <a href="docs.html">Docs</a>
+      <a href="account.html">Account</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <a class="btn btn-sm btn-primary" data-link="invite" href="#" target="_blank" rel="noopener">Add to Discord</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="head wrap">
+    <div class="head-row">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="premium.html">Premium</a><span>/</span><span>Checkout</span></nav>
+        <span class="eyebrow">Checkout</span>
+        <h1>Secure your upgrade.</h1>
+        <p>Pick a plan, choose how you want to pay, and finish on the secure payment page. Your extra room activates after payment.</p>
+      </div>
+      <a class="btn btn-ghost" href="premium.html">Back to premium</a>
+    </div>
+    <div class="steps-bar">
+      <span class="step-pill"><b>01</b> Plan</span>
+      <span class="step-pill"><b>02</b> Payment</span>
+      <span class="step-pill"><b>03</b> Activate</span>
+    </div>
+  </section>
+
+  <section class="wrap checkout-grid">
+    <div>
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h2>1. Choose a plan</h2>
+          <span>SEKI PREMIUM</span>
+        </div>
+
+        <label class="choice">
+          <input type="radio" name="plan" value="server" checked>
+          <span class="choice-top">
+            <span class="choice-name"><span class="dot"></span>Server Premium</span>
+            <span class="choice-price" data-price-for="server">See price</span>
+          </span>
+          <p class="choice-desc">For one server. Branding included.</p>
+        </label>
+
+        <label class="choice">
+          <input type="radio" name="plan" value="user">
+          <span class="choice-top">
+            <span class="choice-name"><span class="dot"></span>User Premium</span>
+            <span class="choice-price" data-price-for="user">See price</span>
+          </span>
+          <p class="choice-desc">Follows you into every server.</p>
+        </label>
+
+        <label class="choice">
+          <input type="radio" name="plan" value="branding">
+          <span class="choice-top">
+            <span class="choice-name"><span class="dot"></span>Branding Premium</span>
+            <span class="choice-price" data-price-for="branding">See price</span>
+          </span>
+          <p class="choice-desc">Only the bot profile for one server.</p>
+        </label>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h2>2. Payment method</h2>
+          <span>SECURE</span>
+        </div>
+        <div class="pay-grid" id="methodList"></div>
+        <button class="btn btn-primary btn-block" id="continueBtn" type="button" style="margin-top: 16px;">
+          Continue to secure payment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="notice" id="notice" role="alert"></div>
+        <p class="safe-note">You will be redirected to the payment provider. Payment details are never stored on this site.</p>
+      </div>
+    </div>
+
+    <aside class="summary reveal" aria-label="Order summary">
+      <div class="summary-inner">
+        <h2>Order summary</h2>
+        <p class="caption">Seki Premium · one plan</p>
+        <div class="sum-plan">
+          <div class="sum-plan-icon" id="sumIcon"><img src="assets/icon.png" alt=""></div>
+          <div>
+            <div class="sum-plan-name" id="sumName">Server Premium</div>
+            <div class="sum-plan-desc" id="sumDesc">For one server. Branding included.</div>
+          </div>
+        </div>
+        <ul class="sum-list" id="sumPerks"></ul>
+        <div class="sum-rows">
+          <div class="sum-row"><span>Plan</span><b id="sumPlan">Server Premium</b></div>
+          <div class="sum-row"><span>Method</span><b id="sumMethod">Card</b></div>
+          <div class="sum-row sum-total"><span>Total</span><b id="sumTotal">See price</b></div>
+        </div>
+        <div class="secure-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Secure checkout · encrypted payment page
+        </div>
+        <div class="pay-pills">
+          <span class="pay-pill">PayPal</span>
+          <span class="pay-pill">QRIS</span>
+        </div>
+        <p class="help-line">Need help? <a data-link="support" href="#" target="_blank" rel="noopener">Join the support server</a>.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head reveal">
+      <div class="kicker">After payment</div>
+      <h2 class="big">Activation is quick.</h2>
+      <p>Three steps from checkout to the extra room. Nothing else to install.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="n">01</div>
+        <h3>Pay</h3>
+        <p>Finish on the secure payment page with PayPal (English) or QRIS (Indonesian).</p>
+      </article>
+      <article class="step reveal">
+        <div class="n">02</div>
+        <h3>Get details</h3>
+        <p>The checkout gives you the activation details for your plan.</p>
+      </article>
+      <article class="step reveal">
+        <div class="n">03</div>
+        <h3>Activate</h3>
+        <p>Use the premium command in the bot and your extra room appears.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Questions</div>
+      <h2 class="big">Checkout FAQ.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>Is my payment safe?</summary>
+        <p>Payments are handled by the payment provider. This site never receives or stores payment details.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I switch plans?</summary>
+        <p>Yes. Pick another plan above before continuing; the order summary updates instantly.</p>
+      </details>
+      <details class="reveal">
+        <summary>What if checkout is not configured?</summary>
+        <p>Set the CHECKOUT_LINKS object in checkout.html to your payment links (Stripe, PayPal, etc.). Until then, use the support server.</p>
+      </details>
+      <details class="reveal">
+        <summary>Where do I activate it?</summary>
+        <p>After payment, open the bot and use the premium command in the server or account you want to upgrade.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Seki home">
+          <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+          <span>Seki</span>
+        </a>
+        <p>Your all-in-one Discord bot for seamless server management and community engagement.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Bot</h4>
+          <a data-link="invite" href="#" target="_blank" rel="noopener">Add to Discord</a>
+          <a data-link="support" href="#" target="_blank" rel="noopener">Support server</a>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#commands">Commands</a>
+        </div>
+        <div class="foot-col">
+          <h4>Premium</h4>
+          <a href="premium.html#plans">Plans</a>
+          <a href="premium.html#compare">Compare perks</a>
+          <a href="checkout.html">Checkout</a>
+          <a href="index.html#vote">Vote</a>
+        </div>
+        <div class="foot-col">
+          <h4>Resources</h4>
+          <a href="docs.html">Docs</a>
+          <a href="account.html">Account</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html">Back to home</a>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Seki. All rights reserved.</span>
+      <span>Developed by yamno</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const LINKS = {
+    invite: "https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands",
+    support: "https://discord.gg/YOUR_INVITE"
+  };
+
+  const CHECKOUT_LINKS = {
+    server: { paypal: "", qris: "" },
+    user: { paypal: "", qris: "" },
+    branding: { paypal: "", qris: "" }
+  };
+
+  const PRICES = {
+    server: "",
+    user: "",
+    branding: ""
+  };
+
+  const PLANS = {
+    server: {
+      name: "Server Premium",
+      desc: "For one server. Branding included.",
+      icon: "SV",
+      perks: [
+        "60 saved embeds and containers",
+        "10 extra welcome channels",
+        "Own bot avatar, banner and bio"
+      ]
+    },
+    user: {
+      name: "User Premium",
+      desc: "Follows you into every server.",
+      icon: "US",
+      perks: [
+        "15 family children",
+        "1.5× economy rewards",
+        "No captcha and more snapshots"
+      ]
+    },
+    branding: {
+      name: "Branding Premium",
+      desc: "Only the bot profile for one server.",
+      icon: "BR",
+      perks: [
+        "Own bot avatar",
+        "Own bot banner",
+        "Own bot bio"
+      ]
+    }
+  };
+
+  const I18N = {
+    en: {
+      "Features": "Features",
+      "Commands": "Commands",
+      "Premium": "Premium",
+      "Checkout": "Checkout",
+      "Vote": "Vote",
+      "FAQ": "FAQ",
+      "Add to Discord": "Add to Discord",
+      "Secure your upgrade.": "Secure your upgrade.",
+      "Pick a plan, choose how you want to pay, and finish on the secure payment page. Your extra room activates after payment.": "Pick a plan, choose how you want to pay, and finish on the secure payment page. Your extra room activates after payment.",
+      "Back to premium": "Back to premium",
+      "Plan": "Plan",
+      "Payment": "Payment",
+      "Activate": "Activate",
+      "1. Choose a plan": "1. Choose a plan",
+      "Server Premium": "Server Premium",
+      "For one server. Branding included.": "For one server. Branding included.",
+      "User Premium": "User Premium",
+      "Follows you into every server.": "Follows you into every server.",
+      "Branding Premium": "Branding Premium",
+      "Only the bot profile for one server.": "Only the bot profile for one server.",
+      "See price": "See price",
+      "2. Payment method": "2. Payment method",
+      "Card": "Card",
+      "Visa, Mastercard, Amex": "Visa, Mastercard, Amex",
+      "PayPal": "PayPal",
+      "Balance or linked account": "Balance or linked account",
+      "Apple Pay": "Apple Pay",
+      "One tap on supported devices": "One tap on supported devices",
+      "Crypto": "Crypto",
+      "QRIS": "QRIS",
+      "Scan with any Indonesian bank or e-wallet": "Scan with any Indonesian bank or e-wallet",
+      "Pay through the provider": "Pay through the provider",
+      "Continue to secure payment": "Continue to secure payment",
+      "You will be redirected to the payment provider. Payment details are never stored on this site.": "You will be redirected to the payment provider. Payment details are never stored on this site.",
+      "Order summary": "Order summary",
+      "Seki Premium · one plan": "Seki Premium · one plan",
+      "Method": "Method",
+      "Total": "Total",
+      "Secure checkout · encrypted payment page": "Secure checkout · encrypted payment page",
+      "Need help?": "Need help?",
+      "Join the support server": "Join the support server",
+      "After payment": "After payment",
+      "Activation is quick.": "Activation is quick.",
+      "Three steps from checkout to the extra room. Nothing else to install.": "Three steps from checkout to the extra room. Nothing else to install.",
+      "Pay": "Pay",
+      "Finish on the secure payment page with PayPal (English) or QRIS (Indonesian).": "Finish on the secure payment page with PayPal (English) or QRIS (Indonesian).",
+      "Get details": "Get details",
+      "The checkout gives you the activation details for your plan.": "The checkout gives you the activation details for your plan.",
+      "Use the premium command in the bot and your extra room appears.": "Use the premium command in the bot and your extra room appears.",
+      "Questions": "Questions",
+      "Checkout FAQ.": "Checkout FAQ.",
+      "Is my payment safe?": "Is my payment safe?",
+      "Payments are handled by the payment provider. This site never receives or stores payment details.": "Payments are handled by the payment provider. This site never receives or stores payment details.",
+      "Can I switch plans?": "Can I switch plans?",
+      "Yes. Pick another plan above before continuing; the order summary updates instantly.": "Yes. Pick another plan above before continuing; the order summary updates instantly.",
+      "What if checkout is not configured?": "What if checkout is not configured?",
+      "Set the CHECKOUT_LINKS object in checkout.html to your payment links (Stripe, PayPal, etc.). Until then, use the support server.": "Set the CHECKOUT_LINKS object in checkout.html to your payment links (Stripe, PayPal, etc.). Until then, use the support server.",
+      "Where do I activate it?": "Where do I activate it?",
+      "After payment, open the bot and use the premium command in the server or account you want to upgrade.": "After payment, open the bot and use the premium command in the server or account you want to upgrade.",
+      "60 saved embeds and containers": "60 saved embeds and containers",
+      "10 extra welcome channels": "10 extra welcome channels",
+      "Own bot avatar, banner and bio": "Own bot avatar, banner and bio",
+      "15 family children": "15 family children",
+      "1.5× economy rewards": "1.5× economy rewards",
+      "No captcha and more snapshots": "No captcha and more snapshots",
+      "Own bot avatar": "Own bot avatar",
+      "Own bot banner": "Own bot banner",
+      "Own bot bio": "Own bot bio",
+      "Checkout is not connected yet. Set CHECKOUT_LINKS in checkout.html or contact support.": "Checkout is not connected yet. Set CHECKOUT_LINKS in checkout.html or contact support.",
+      "Support server": "Support server",
+      "Plans": "Plans",
+      "Compare perks": "Compare perks",
+      "More": "More",
+      "Docs": "Docs",
+      "Account": "Account",
+      "Resources": "Resources",
+      "Home": "Home",
+      "Privacy Policy": "Privacy Policy",
+      "Terms of Service": "Terms of Service",
+      "Back to home": "Back to home",
+      "Seki. All rights reserved.": "Seki. All rights reserved.",
+      "Developed by yamno": "Developed by yamno",
+      "Your all-in-one Discord bot for seamless server management and community engagement.": "Your all-in-one Discord bot for seamless server management and community engagement."
+    },
+    id: {
+      "Features": "Fitur",
+      "Commands": "Perintah",
+      "Premium": "Premium",
+      "Checkout": "Checkout",
+      "Vote": "Vote",
+      "FAQ": "FAQ",
+      "Add to Discord": "Tambahkan ke Discord",
+      "Secure your upgrade.": "Amankan upgrade-mu.",
+      "Pick a plan, choose how you want to pay, and finish on the secure payment page. Your extra room activates after payment.": "Pilih paket, tentukan cara bayar, lalu selesaikan di halaman pembayaran aman. Ruang ekstra aktif setelah pembayaran.",
+      "Back to premium": "Kembali ke Premium",
+      "Plan": "Paket",
+      "Payment": "Pembayaran",
+      "Activate": "Aktivasi",
+      "1. Choose a plan": "1. Pilih paket",
+      "Server Premium": "Server Premium",
+      "For one server. Branding included.": "Untuk satu server. Termasuk branding.",
+      "User Premium": "User Premium",
+      "Follows you into every server.": "Mengikuti kamu ke setiap server.",
+      "Branding Premium": "Branding Premium",
+      "Only the bot profile for one server.": "Hanya profil bot untuk satu server.",
+      "See price": "Lihat harga",
+      "2. Payment method": "2. Metode pembayaran",
+      "Card": "Kartu",
+      "Visa, Mastercard, Amex": "Visa, Mastercard, Amex",
+      "PayPal": "PayPal",
+      "Balance or linked account": "Saldo atau akun terhubung",
+      "Apple Pay": "Apple Pay",
+      "One tap on supported devices": "Sekali ketuk di perangkat yang mendukung",
+      "Crypto": "Crypto",
+      "QRIS": "QRIS",
+      "Scan with any Indonesian bank or e-wallet": "Scan dengan bank atau e-wallet Indonesia",
+      "Pay through the provider": "Bayar melalui penyedia",
+      "Continue to secure payment": "Lanjut ke pembayaran aman",
+      "You will be redirected to the payment provider. Payment details are never stored on this site.": "Kamu akan diarahkan ke penyedia pembayaran. Detail pembayaran tidak pernah disimpan di situs ini.",
+      "Order summary": "Ringkasan pesanan",
+      "Seki Premium · one plan": "Seki Premium · satu paket",
+      "Method": "Metode",
+      "Total": "Total",
+      "Secure checkout · encrypted payment page": "Checkout aman · halaman pembayaran terenkripsi",
+      "Need help?": "Butuh bantuan?",
+      "Join the support server": "Masuk server dukungan",
+      "After payment": "Setelah pembayaran",
+      "Activation is quick.": "Aktivasi cepat.",
+      "Three steps from checkout to the extra room. Nothing else to install.": "Tiga langkah dari checkout sampai ruang ekstra. Tidak ada yang perlu dipasang.",
+      "Pay": "Bayar",
+      "Finish on the secure payment page with PayPal (English) or QRIS (Indonesian).": "Selesaikan di halaman pembayaran aman dengan PayPal (Inggris) atau QRIS (Indonesia).",
+      "Get details": "Dapatkan detail",
+      "The checkout gives you the activation details for your plan.": "Checkout memberikan detail aktivasi untuk paketmu.",
+      "Use the premium command in the bot and your extra room appears.": "Gunakan perintah premium di bot dan ruang ekstra langsung muncul.",
+      "Questions": "Pertanyaan",
+      "Checkout FAQ.": "FAQ Checkout.",
+      "Is my payment safe?": "Apakah pembayaran saya aman?",
+      "Payments are handled by the payment provider. This site never receives or stores payment details.": "Pembayaran ditangani oleh penyedia pembayaran. Situs ini tidak menerima atau menyimpan detail pembayaran.",
+      "Can I switch plans?": "Bisakah ganti paket?",
+      "Yes. Pick another plan above before continuing; the order summary updates instantly.": "Bisa. Pilih paket lain di atas sebelum melanjutkan; ringkasan pesanan langsung berubah.",
+      "What if checkout is not configured?": "Bagaimana jika checkout belum dikonfigurasi?",
+      "Set the CHECKOUT_LINKS object in checkout.html to your payment links (Stripe, PayPal, etc.). Until then, use the support server.": "Atur objek CHECKOUT_LINKS di checkout.html ke link pembayaranmu (Stripe, PayPal, dll.). Sampai saat itu, gunakan server dukungan.",
+      "Where do I activate it?": "Di mana cara mengaktifkannya?",
+      "After payment, open the bot and use the premium command in the server or account you want to upgrade.": "Setelah pembayaran, buka bot dan gunakan perintah premium di server atau akun yang ingin di-upgrade.",
+      "60 saved embeds and containers": "60 embed dan container tersimpan",
+      "10 extra welcome channels": "10 channel welcome tambahan",
+      "Own bot avatar, banner and bio": "Avatar, banner, dan bio bot sendiri",
+      "15 family children": "15 anak family",
+      "1.5× economy rewards": "Reward ekonomi 1.5×",
+      "No captcha and more snapshots": "Tanpa captcha dan snapshot lebih banyak",
+      "Own bot avatar": "Avatar bot sendiri",
+      "Own bot banner": "Banner bot sendiri",
+      "Own bot bio": "Bio bot sendiri",
+      "Checkout is not connected yet. Set CHECKOUT_LINKS in checkout.html or contact support.": "Checkout belum terhubung. Atur CHECKOUT_LINKS di checkout.html atau hubungi dukungan.",
+      "Support server": "Server dukungan",
+      "Plans": "Paket",
+      "Compare perks": "Bandingkan benefit",
+      "More": "Lainnya",
+      "Docs": "Dokumentasi",
+      "Account": "Akun",
+      "Resources": "Sumber daya",
+      "Home": "Beranda",
+      "Privacy Policy": "Kebijakan Privasi",
+      "Terms of Service": "Syarat Layanan",
+      "Back to home": "Kembali ke beranda",
+      "Seki. All rights reserved.": "Seki. Hak cipta dilindungi.",
+      "Developed by yamno": "Dikembangkan oleh yamno",
+      "Your all-in-one Discord bot for seamless server management and community engagement.": "Bot Discord serba bisa untuk manajemen server dan komunitas yang mulus."
+    }
+  };
+
+  let currentLang = "en";
+  const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || key;
+  const planInputs = document.querySelectorAll('input[name="plan"]');
+  const METHODS = {
+    en: [{ id: "paypal", name: "PayPal", note: "Balance or linked account" }],
+    id: [{ id: "qris", name: "QRIS", note: "Scan with any Indonesian bank or e-wallet" }]
+  };
+
+  const selectedPlan = () => document.querySelector('input[name="plan"]:checked').value;
+  const selectedMethod = () => {
+    const checked = document.querySelector('input[name="method"]:checked');
+    return checked ? checked.value : METHODS[currentLang][0].id;
+  };
+
+  function renderMethods() {
+    const available = METHODS[currentLang];
+    const previous = selectedMethod();
+    const current = available.some((m) => m.id === previous) ? previous : available[0].id;
+    const list = document.getElementById("methodList");
+    list.innerHTML = available.map((m) => `
+      <label class="choice">
+        <input type="radio" name="method" value="${m.id}" ${m.id === current ? "checked" : ""}>
+        <span class="choice-top">
+          <span class="pay-name">${t(m.name)}</span>
+          <span class="dot"></span>
+        </span>
+        <p class="pay-note">${t(m.note)}</p>
+      </label>
+    `).join("");
+    list.querySelectorAll('input[name="method"]').forEach((input) => {
+      input.addEventListener("change", renderSummary);
+    });
+  }
+
+  function renderPrices() {
+    document.querySelectorAll("[data-price-for]").forEach((el) => {
+      const code = el.dataset.priceFor;
+      el.textContent = PRICES[code] || t("See price");
+    });
+  }
+
+  function renderSummary() {
+    const code = selectedPlan();
+    const method = selectedMethod();
+    const methodInfo = METHODS[currentLang].find((m) => m.id === method) || METHODS[currentLang][0];
+    const plan = PLANS[code];
+    const price = PRICES[code] || t("See price");
+    document.getElementById("sumName").textContent = t(plan.name);
+    document.getElementById("sumDesc").textContent = t(plan.desc);
+    document.getElementById("sumPlan").textContent = t(plan.name);
+    document.getElementById("sumMethod").textContent = t(methodInfo.name);
+    document.getElementById("sumTotal").textContent = price;
+    document.getElementById("sumPerks").innerHTML = plan.perks.map((perk) =>
+      `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>${t(perk)}</li>`
+    ).join("");
+  }
+
+  const textNodes = [];
+  const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent || /^(SCRIPT|STYLE|CODE|PRE)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  while (textWalker.nextNode()) textNodes.push(textWalker.currentNode);
+  const originalText = new Map();
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      const on = btn.dataset.lang === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    if (lang === "id") {
+      const dict = I18N.id;
+      for (const node of textNodes) {
+        const raw = node.nodeValue;
+        const key = raw.trim().replace(/\s+/g, " ");
+        if (!Object.prototype.hasOwnProperty.call(dict, key)) continue;
+        if (!originalText.has(node)) originalText.set(node, raw);
+        const lead = raw.match(/^\s*/)[0];
+        const trail = raw.match(/\s*$/)[0];
+        node.nodeValue = lead + dict[key] + trail;
+      }
+    } else {
+      for (const [node, raw] of originalText) node.nodeValue = raw;
+    }
+    document.title = "Checkout — Seki Premium";
+    renderPrices();
+    renderMethods();
+    renderSummary();
+  }
+
+  document.querySelectorAll("[data-link]").forEach((el) => {
+    const target = LINKS[el.dataset.link];
+    if (target) el.href = target;
+  });
+
+  document.querySelectorAll("img[data-fallback]").forEach((img) => {
+    const drop = () => img.remove();
+    img.addEventListener("error", drop);
+    if (img.complete && !img.naturalWidth) drop();
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  planInputs.forEach((input) => input.addEventListener("change", renderSummary));
+
+  renderMethods();
+
+  const params = new URLSearchParams(location.search);
+  const initialPlan = params.get("plan");
+  if (initialPlan && PLANS[initialPlan]) {
+    document.querySelector(`input[name="plan"][value="${initialPlan}"]`).checked = true;
+  }
+  const initialMethod = params.get("method");
+  if (initialMethod && METHODS[currentLang].some((m) => m.id === initialMethod)) {
+    document.querySelector(`input[name="method"][value="${initialMethod}"]`).checked = true;
+  }
+
+  document.getElementById("continueBtn").addEventListener("click", () => {
+    const plan = selectedPlan();
+    const method = selectedMethod();
+    const base = CHECKOUT_LINKS[plan] && CHECKOUT_LINKS[plan][method];
+    const notice = document.getElementById("notice");
+    if (!base) {
+      notice.textContent = t("Checkout is not connected yet. Set CHECKOUT_LINKS in checkout.html or contact support.");
+      notice.classList.add("show");
+      return;
+    }
+    notice.classList.remove("show");
+    const url = new URL(base, location.href);
+    url.searchParams.set("plan", plan);
+    url.searchParams.set("method", method);
+    window.location.href = url.toString();
+  });
+
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+  renderPrices();
+  renderMethods();
+  renderSummary();
+
+  if (new URLSearchParams(location.search).get("lang") === "id") applyLang("id");
+</script>
+</body>
+</html>

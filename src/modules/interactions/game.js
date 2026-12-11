@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · /game: two player mini games. Works in DMs, on a user install and in servers.
 
 const { SlashCommandBuilder } = require('discord.js');
@@ -15,7 +15,7 @@ const INFO = {
 const data = new SlashCommandBuilder().setName('game').setDescription('Play a mini game with someone, even in DMs');
 for (const [name, [desc, needs]] of Object.entries(INFO)) {
     data.addSubcommand((c) => c.setName(name).setDescription(desc)
-        .addUserOption((o) => o.setName('opponent').setDescription(needs ? 'Who to play against' : 'Who to play against, leave empty to play paw').setRequired(needs)));
+        .addUserOption((o) => o.setName('opponent').setDescription(needs ? 'Who to play against' : 'Who to play against, leave empty to play Seki').setRequired(needs)));
 }
 
 module.exports = {

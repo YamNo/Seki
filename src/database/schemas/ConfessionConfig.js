@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Confessions: per-server settings.
 
 const { DataTypes } = require('sequelize');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // /embed — create, edit, send and delete custom embeds (slash only)
 
 const {

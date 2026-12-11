@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, MessageFlags } = require('discord.js');
 const os = require('os');

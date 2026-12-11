@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const os = require('os');
 const { MessageFlags } = require('discord.js');
@@ -73,7 +73,7 @@ function pageContent(page, d, client, tr) {
             tagline: L('botinfo.madewith', 'Crafted with care, one command at a time'),
             text: [
                 `- **${L('botinfo.development', 'Development')}**`,
-                `  - **${L('botinfo.developer', 'Developer')}:** [Cosmin](https://cosmin.bond)`,
+                `  - **${L('botinfo.developer', 'Developer')}:** yamno`,
                 ...(owner ? [`  - **${L('botinfo.owner', 'Owner')}:** ${owner}`] : []),
                 ``,
                 `- **${L('botinfo.builtwith', 'Built with')}**`,

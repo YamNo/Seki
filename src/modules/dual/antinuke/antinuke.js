@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — /antinuke. Opens the control panel; `on` / `off` flip it without opening it.
 
 const { SlashCommandBuilder } = require('discord.js');

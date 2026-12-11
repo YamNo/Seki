@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · platform: steam (prefix only)
 
 module.exports = require('../../../services/platforms').build('steam');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Confessions: one up or down vote per person per confession.
 
 const { DataTypes } = require('sequelize');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · antiraid, lockdown and permission guard events.
 
 const { Events } = require('discord.js');

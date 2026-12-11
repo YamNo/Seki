@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · platform: kicktv (prefix only)
 
 module.exports = require('../../../services/platforms').build('kicktv');

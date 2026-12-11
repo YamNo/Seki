@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Twitch live notifications: one row per (server, streamer).
 
 const { DataTypes } = require('sequelize');

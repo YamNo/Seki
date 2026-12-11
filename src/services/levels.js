@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · levels engine: the XP curve, earning XP, reward roles and the level-up message.
 
 const { PermissionFlagsBits: P } = require('discord.js');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — startup console. Truecolor gradients, a shaded wordmark, aligned log
 // lines with a running clock, and a closing "online" panel. Everything also
 // goes to logs/bot.log as plain text. Colour switches off by itself when the
@@ -98,12 +98,12 @@ function emit(level, message) {
 // header
 
 const WORDMARK = [
-  '██╗  ██╗ ██████╗ ██████╗ ███████╗',
-  '██║  ██║██╔═══██╗██╔══██╗██╔════╝',
-  '███████║██║   ██║██████╔╝█████╗  ',
-  '██╔══██║██║   ██║██╔═══╝ ██╔══╝  ',
-  '██║  ██║╚██████╔╝██║     ███████╗',
-  '╚═╝  ╚═╝ ╚═════╝ ╚═╝     ╚══════╝',
+  '███████╗ ███████╗ ██╗  ██╗ ██╗',
+  '██╔════╝ ██╔════╝ ██║ ██╔╝ ██║',
+  '███████╗ █████╗   █████╔╝  ██║',
+  '╚════██║ ██╔══╝   ██╔═██╗  ██║',
+  '███████║ ███████╗ ██║  ██╗ ██║',
+  '╚══════╝ ╚══════╝ ╚═╝  ╚═╝ ╚═╝',
 ];
 
 function rule(width, from = DIM, to = DIM, char = '─') {
@@ -125,12 +125,12 @@ function printHeader() {
     out.push(`   ${line}\n`);
   });
 
-  const tagline = 'multipurpose discord bot';
+  const tagline = 'Seki discord bot';
   out.push('\n');
   out.push(`   ${gradient([...tagline].join(' '), [LILAC, SKY])}\n`);
   out.push(`   ${rule(w + 4, PINK, SKY, '━')}\n`);
   out.push(`   ${paint(MUTED, `node ${process.version}`)} ${paint(DIM, '·')} ${paint(MUTED, `${os.platform()} ${os.arch()}`)} ${paint(DIM, '·')} ${paint(MUTED, `pid ${process.pid}`)}\n`);
-  out.push(`   ${paint(DIM, 'developed by cosmin')}\n\n`);
+  out.push(`   ${paint(DIM, 'Developed by yamno')}\n\n`);
   process.stdout.write(out.join(''));
 }
 
@@ -153,7 +153,7 @@ function box(lines, innerWidth) {
 function printSystemReady(stats = {}) {
   const boot = ((Date.now() - BOOT) / 1000).toFixed(1);
   const mem = Math.round(process.memoryUsage().rss / 1048576);
-  const name = config.BOT_NAME || 'paw';
+  const name = config.BOT_NAME || 'seki';
   const facts = [
     stats.tag ? paint(TEXT, stats.tag) : null,
     stats.guilds !== undefined ? `${paint(PINK, String(stats.guilds))} ${paint(MUTED, 'servers')}` : null,

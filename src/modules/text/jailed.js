@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — jailed: who is in jail right now (paged)
 
 const { MessageFlags } = require('discord.js');

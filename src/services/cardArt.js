@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Shared canvas helpers for the card images (fonts, text, shapes, seeded random).
 
 const path = require('path');

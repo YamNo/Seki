@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seki Premium — Plans &amp; perks</title>
+<meta name="description" content="Seki Premium plans: Server, User and Branding. More saved panels, extra welcome channels, bigger family, 1.5x economy and custom bot branding.">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0709;
+    --panel: rgba(255, 255, 255, 0.035);
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #f7eef3;
+    --muted: #bda9b5;
+    --pink: #ff8fbc;
+    --pink-soft: #ffc7dd;
+    --lav: #b399ff;
+    --mint: #baffee;
+    --gold: #ffd9a0;
+    --radius: 22px;
+    --max: 1180px;
+    --font: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--text);
+    background:
+      radial-gradient(1100px 620px at 10% -6%, rgba(255, 143, 188, 0.16), transparent 60%),
+      radial-gradient(900px 560px at 94% 6%, rgba(179, 153, 255, 0.13), transparent 62%),
+      radial-gradient(800px 600px at 50% 110%, rgba(186, 255, 238, 0.07), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+  ::selection { background: rgba(255, 143, 188, 0.28); color: #fff; }
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; position: relative; z-index: 1; }
+
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(11, 7, 9, 0.72); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -0.02em; font-size: 19px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(140deg, #ff9ec6, #8f6ae8); box-shadow: 0 8px 22px rgba(255, 143, 188, 0.22); font-size: 19px; font-weight: 800; color: #fff6fa; }
+  .brand-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a { padding: 9px 13px; border-radius: 10px; color: var(--muted); font-size: 14.5px; font-weight: 500; transition: color 160ms ease, background 160ms ease; }
+  .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .lang { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: 600 12px/1 var(--mono); padding: 7px 9px; border-radius: 7px; cursor: pointer; transition: color 150ms ease, background 150ms ease; }
+  .lang button.active { background: rgba(255, 143, 188, 0.16); color: var(--pink-soft); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 13px; font: 600 15px/1 var(--font); letter-spacing: -0.01em; border: 1px solid transparent; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease; white-space: nowrap; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: linear-gradient(135deg, #ff9ec6, #d98ad0 52%, #8f6ae8); color: #1a0b13; font-weight: 700; box-shadow: 0 12px 30px rgba(255, 143, 188, 0.22); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(255, 143, 188, 0.3); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); }
+  .btn-sm { height: 40px; padding: 0 15px; border-radius: 11px; font-size: 14px; }
+  .btn-block { width: 100%; }
+
+  .hero { padding: 80px 0 26px; text-align: center; }
+  .crumbs { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 18px; font: 400 11px/1 var(--mono); color: var(--muted); }
+  .crumbs a:hover { color: var(--pink-soft); }
+  .crumbs span { color: rgba(255, 255, 255, 0.25); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255, 143, 188, 0.32); background: rgba(255, 143, 188, 0.08); color: var(--pink-soft); font: 700 11px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 { margin: 22px auto 16px; max-width: 900px; font-size: clamp(44px, 7vw, 84px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; background: linear-gradient(120deg, #fff5f9 8%, #ffd0e2 42%, #ff8fbc 68%, #b399ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+  .chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: rgba(247, 238, 243, 0.75); font: 400 12px/1 var(--mono); }
+
+  .section { padding: 70px 0 0; }
+  .section-head { max-width: 680px; margin-bottom: 34px; }
+  .kicker { font: 700 11px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 14px; }
+  h2 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .plan { position: relative; border-radius: 24px; padding: 1px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)); transition: transform 200ms ease; }
+  .plan:hover { transform: translateY(-4px); }
+  .plan.featured { background: linear-gradient(150deg, rgba(255, 143, 188, 0.6), rgba(179, 153, 255, 0.3) 45%, rgba(255, 255, 255, 0.06)); box-shadow: 0 26px 70px rgba(255, 143, 188, 0.12); }
+  .plan-inner { height: 100%; border-radius: 23px; padding: 28px 26px 26px; background: linear-gradient(180deg, rgba(18, 11, 16, 0.96), rgba(13, 9, 12, 0.98)); display: flex; flex-direction: column; }
+  .plan.featured .plan-inner { background: radial-gradient(400px 220px at 50% 0%, rgba(255, 143, 188, 0.1), transparent 70%), #110a0f; }
+  .plan-badge { position: absolute; top: 18px; right: 18px; padding: 6px 10px; border-radius: 999px; background: rgba(255, 217, 160, 0.12); border: 1px solid rgba(255, 217, 160, 0.35); color: var(--gold); font: 700 10px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .plan-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; background: rgba(255, 143, 188, 0.1); border: 1px solid rgba(255, 143, 188, 0.2); color: var(--pink-soft); }
+  .plan-icon svg { width: 22px; height: 22px; }
+  .plan h3 { margin: 0 0 5px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .plan .about { margin: 0 0 18px; color: var(--muted); font-size: 14px; min-height: 42px; }
+  .price { display: flex; align-items: baseline; gap: 7px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .price b { font-size: 26px; letter-spacing: -0.03em; }
+  .price span { color: var(--muted); font-size: 13px; }
+  .plan ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 11px; }
+  .plan li { display: flex; gap: 10px; align-items: flex-start; color: rgba(247, 238, 243, 0.78); font-size: 14px; line-height: 1.5; }
+  .plan li svg { width: 17px; height: 17px; flex: none; margin-top: 2px; color: var(--mint); }
+  .plan .btn { margin-top: auto; }
+
+  .table-wrap { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: rgba(255, 255, 255, 0.025); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  th { font: 700 10.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247, 238, 243, 0.5); background: rgba(255, 255, 255, 0.025); }
+  td:first-child { color: rgba(247, 238, 243, 0.8); }
+  td:not(:first-child), th:not(:first-child) { text-align: center; width: 165px; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .yes { color: var(--mint); font-weight: 600; }
+  .no { color: rgba(247, 238, 243, 0.28); }
+  .plus { color: var(--pink-soft); font-weight: 600; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+  .step { padding: 26px 24px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); position: relative; }
+  .step::before { counter-increment: step; content: "0" counter(step); display: block; font: 700 12px/1 var(--mono); color: var(--pink); letter-spacing: 0.18em; margin-bottom: 14px; }
+  .step h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  .payments-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 24px 26px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+  .payments-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .payments-card strong { color: var(--text); font-weight: 600; }
+  .payments { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pay-pill { padding: 8px 13px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); font: 400 12px/1 var(--mono); color: rgba(247, 238, 243, 0.75); }
+
+  .faq { display: grid; gap: 10px; max-width: 900px; }
+  details { border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.028); padding: 0 20px; transition: border-color 180ms ease, background 180ms ease; }
+  details:hover { border-color: rgba(255, 255, 255, 0.16); }
+  details[open] { border-color: rgba(255, 143, 188, 0.24); background: rgba(255, 255, 255, 0.04); }
+  summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 500; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 22px/1 var(--font); color: var(--pink); transition: transform 180ms ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.65; max-width: 760px; }
+  details p a { color: var(--pink-soft); }
+
+  footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 38px 0 44px; }
+  .foot-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 36px; flex-wrap: wrap; }
+  .foot-brand p { margin: 12px 0 0; color: var(--muted); font-size: 14px; max-width: 320px; }
+  .foot-links { display: flex; gap: 54px; flex-wrap: wrap; }
+  .foot-col h4 { margin: 0 0 12px; font: 700 10.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 238, 243, 0.45); }
+  .foot-col a { display: block; color: var(--muted); font-size: 14px; padding: 4px 0; transition: color 150ms ease; }
+  .foot-col a:hover { color: var(--pink-soft); }
+  .foot-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.055); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: rgba(247, 238, 243, 0.4); font-size: 12.5px; }
+  .foot-bottom a { color: rgba(255, 199, 221, 0.72); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .plans, .steps { grid-template-columns: 1fr; }
+    .plan .about { min-height: 0; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 34px); }
+    .nav-links { display: none; }
+    .nav-inner { height: 64px; }
+    .hero { padding-top: 54px; }
+    .section { padding-top: 56px; }
+    .chips { justify-content: flex-start; }
+    .cta-row { justify-content: flex-start; }
+    .cta-row .btn { flex: 1; }
+    th, td { padding: 13px 14px; }
+    td:not(:first-child), th:not(:first-child) { width: 92px; }
+    .foot-links { gap: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Seki home">
+      <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+      <span>Seki</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#commands">Commands</a>
+      <a href="premium.html">Premium</a>
+      <a href="docs.html">Docs</a>
+      <a href="account.html">Account</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <a class="btn btn-sm btn-primary" data-link="invite" href="#" target="_blank" rel="noopener">Add to Discord</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Premium</span></nav>
+    <span class="eyebrow">Seki Premium</span>
+    <h1>More room. More you.</h1>
+    <p>Three plans for servers and users who want the extra layer — custom branding, more saved panels, extra welcome channels, a bigger family and stronger economy rewards. The free core stays free.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#plans">Compare plans</a>
+      <a class="btn btn-ghost" href="index.html">Back to home</a>
+    </div>
+    <div class="chips">
+      <span class="chip">3-day trial</span>
+      <span class="chip">server · user · branding</span>
+      <span class="chip">secure checkout</span>
+    </div>
+  </section>
+
+  <section class="section wrap" id="plans">
+    <div class="section-head reveal">
+      <div class="kicker">Pick your plan</div>
+      <h2>One bot, three ways to upgrade.</h2>
+      <p>Every plan is separate. Server Premium also gives its owner all User Premium perks, so one purchase can cover both.</p>
+    </div>
+    <div class="plans">
+      <article class="plan featured reveal">
+        <span class="plan-badge">Most popular</span>
+        <div class="plan-inner">
+          <div class="plan-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          </div>
+          <h3>Server Premium</h3>
+          <p class="about">Everything extra for one server, branding included.</p>
+          <div class="price"><b>See price</b><span>at checkout</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>60 saved embeds and containers instead of 25</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Up to 10 extra welcome channels</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>10 ticket panels and 10 ticket types</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Its own bot avatar, banner and bio</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Owner also gets every User Premium perk</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="checkout.html?plan=server">Get Server Premium</a>
+        </div>
+      </article>
+
+      <article class="plan reveal">
+        <div class="plan-inner">
+          <div class="plan-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+          </div>
+          <h3>User Premium</h3>
+          <p class="about">Perks that follow you into every server.</p>
+          <div class="price"><b>See price</b><span>at checkout</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Family size of 15 children instead of 5</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>1.5× economy rewards</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>No captcha on lookup, vanity and usernames</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>More snapshot slots</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="checkout.html?plan=user">Get User Premium</a>
+        </div>
+      </article>
+
+      <article class="plan reveal">
+        <div class="plan-inner">
+          <div class="plan-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/></svg>
+          </div>
+          <h3>Branding Premium</h3>
+          <p class="about">Only the bot profile for one server.</p>
+          <div class="price"><b>See price</b><span>at checkout</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Its own bot avatar</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Its own bot banner</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Its own bot bio</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Nothing else is unlocked</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="checkout.html?plan=branding">Get Branding Premium</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="compare">
+    <div class="section-head reveal">
+      <div class="kicker">Side by side</div>
+      <h2>Free vs Premium.</h2>
+      <p>These are the actual limits used by the bot. Nothing is removed when a plan ends — the extra room simply pauses.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>Perk</th><th>Free</th><th>Premium</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Saved embeds and containers</td><td>25</td><td class="plus">60</td></tr>
+          <tr><td>Extra welcome channels</td><td class="no">—</td><td class="plus">10</td></tr>
+          <tr><td>Ticket panels per server</td><td>2</td><td class="plus">10</td></tr>
+          <tr><td>Ticket types per panel</td><td>5</td><td class="plus">10</td></tr>
+          <tr><td>Family children</td><td>5</td><td class="plus">15</td></tr>
+          <tr><td>Economy multiplier</td><td>1×</td><td class="plus">1.5×</td></tr>
+          <tr><td>Captcha on lookup, vanity and usernames</td><td>Required</td><td class="plus">Skipped</td></tr>
+          <tr><td>Own bot avatar, banner and bio</td><td class="no">—</td><td class="plus">Server / Branding</td></tr>
+          <tr><td>Snapshot slots</td><td>Standard</td><td class="plus">Extra</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap" id="how">
+    <div class="section-head reveal">
+      <div class="kicker">How it works</div>
+      <h2>Three steps, then it is on.</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <h3>Choose your plan</h3>
+        <p>Server for one community, User for yourself, or Branding if you only want the bot profile.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Pay securely</h3>
+        <p>Checkout accepts PayPal for English and QRIS for Indonesian. You will see the final price before paying.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Activate</h3>
+        <p>Use the activation details from checkout with the bot's premium command. Your extra room appears right away.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="payments-card reveal">
+      <p><strong>Premium payments</strong> — PayPal for English, QRIS for Indonesian. Server Premium includes User Premium for its owner.</p>
+      <div class="payments">
+        <span class="pay-pill">PayPal</span>
+        <span class="pay-pill">QRIS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="premium-faq">
+    <div class="section-head reveal">
+      <div class="kicker">Questions</div>
+      <h2>Premium FAQ.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>What is the difference between the three plans?</summary>
+        <p>Server Premium upgrades one server and includes bot branding. User Premium follows your account into every server. Branding Premium only unlocks the bot avatar, banner and bio for one server.</p>
+      </details>
+      <details class="reveal">
+        <summary>Does Server Premium include User Premium?</summary>
+        <p>Yes. The owner of a server with Server Premium also receives every User Premium perk while the server plan is active.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is there a trial?</summary>
+        <p>Yes, a 3-day trial is available through the bot. Start it with the premium command before buying if you want to test the extra limits first.</p>
+      </details>
+      <details class="reveal">
+        <summary>What happens when Premium ends?</summary>
+        <p>Nothing is deleted. Saved embeds and containers go back to the free limit of 25, extra welcome channels pause, and family size returns to 5 children. Everything resumes when you activate Premium again.</p>
+      </details>
+      <details class="reveal">
+        <summary>Which payment methods work?</summary>
+        <p>PayPal for English and QRIS for Indonesian. The checkout shows the method that matches your language and the final price for your plan.</p>
+      </details>
+      <details class="reveal">
+        <summary>Where do I activate it?</summary>
+        <p>After payment, the checkout gives you activation details. Open the bot and use the premium command in the server or account you want to upgrade.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Seki home">
+          <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+          <span>Seki</span>
+        </a>
+        <p>Your all-in-one Discord bot for seamless server management and community engagement.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Bot</h4>
+          <a data-link="invite" href="#" target="_blank" rel="noopener">Add to Discord</a>
+          <a data-link="support" href="#" target="_blank" rel="noopener">Support server</a>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#commands">Commands</a>
+        </div>
+        <div class="foot-col">
+          <h4>Premium</h4>
+          <a href="premium.html#plans">Plans</a>
+          <a href="premium.html#compare">Compare perks</a>
+          <a href="checkout.html">Checkout</a>
+          <a href="index.html#vote">Vote</a>
+        </div>
+        <div class="foot-col">
+          <h4>Resources</h4>
+          <a href="docs.html">Docs</a>
+          <a href="account.html">Account</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html">Back to home</a>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Seki. All rights reserved.</span>
+      <span>Developed by yamno</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const LINKS = {
+    invite: "https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands",
+    support: "https://discord.gg/YOUR_INVITE"
+  };
+
+  document.querySelectorAll("[data-link]").forEach((el) => {
+    const target = LINKS[el.dataset.link];
+    if (target) el.href = target;
+  });
+
+  document.querySelectorAll("img[data-fallback]").forEach((img) => {
+    const drop = () => img.remove();
+    img.addEventListener("error", drop);
+    if (img.complete && !img.naturalWidth) drop();
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    items.forEach((el) => io.observe(el));
+  }
+
+  const ID_TEXT = {
+    "Features": "Fitur",
+    "Commands": "Perintah",
+    "Vote": "Vote",
+    "FAQ": "FAQ",
+    "Add to Discord": "Tambahkan ke Discord",
+    "More room. More you.": "Lebih banyak ruang. Lebih banyak kamu.",
+    "Three plans for servers and users who want the extra layer — custom branding, more saved panels, extra welcome channels, a bigger family and stronger economy rewards. The free core stays free.": "Tiga paket untuk server dan pengguna yang ingin lapisan ekstra — branding kustom, lebih banyak panel tersimpan, channel welcome tambahan, family lebih besar, dan bonus ekonomi lebih kuat. Inti gratisnya tetap gratis.",
+    "Compare plans": "Bandingkan paket",
+    "Back to home": "Kembali ke beranda",
+    "3-day trial": "Trial 3 hari",
+    "server · user · branding": "server · user · branding",
+    "secure checkout": "checkout aman",
+    "Pick your plan": "Pilih paketmu",
+    "One bot, three ways to upgrade.": "Satu bot, tiga cara upgrade.",
+    "Every plan is separate. Server Premium also gives its owner all User Premium perks, so one purchase can cover both.": "Setiap paket terpisah. Server Premium juga memberi pemiliknya semua benefit User Premium, jadi satu pembelian bisa mencakup keduanya.",
+    "Most popular": "Paling populer",
+    "Server Premium": "Server Premium",
+    "Everything extra for one server, branding included.": "Semua ekstra untuk satu server, termasuk branding.",
+    "See price": "Lihat harga",
+    "at checkout": "saat checkout",
+    "60 saved embeds and containers instead of 25": "60 embed dan container tersimpan, bukan 25",
+    "Up to 10 extra welcome channels": "Hingga 10 channel welcome tambahan",
+    "10 ticket panels and 10 ticket types": "10 panel tiket dan 10 tipe tiket",
+    "Its own bot avatar, banner and bio": "Avatar, banner, dan bio bot sendiri",
+    "Owner also gets every User Premium perk": "Pemilik juga mendapat semua benefit User Premium",
+    "Get Server Premium": "Ambil Server Premium",
+    "User Premium": "User Premium",
+    "Perks that follow you into every server.": "Benefit yang mengikuti kamu ke setiap server.",
+    "Family size of 15 children instead of 5": "Ukuran family 15 anak, bukan 5",
+    "1.5× economy rewards": "Reward ekonomi 1.5×",
+    "No captcha on lookup, vanity and usernames": "Tanpa captcha untuk lookup, vanity, dan username",
+    "More snapshot slots": "Slot snapshot lebih banyak",
+    "Get User Premium": "Ambil User Premium",
+    "Branding Premium": "Branding Premium",
+    "Only the bot profile for one server.": "Hanya profil bot untuk satu server.",
+    "Its own bot avatar": "Avatar bot sendiri",
+    "Its own bot banner": "Banner bot sendiri",
+    "Its own bot bio": "Bio bot sendiri",
+    "Nothing else is unlocked": "Tidak ada fitur lain yang terbuka",
+    "Get Branding Premium": "Ambil Branding Premium",
+    "Side by side": "Bandingkan langsung",
+    "Free vs Premium.": "Gratis vs Premium.",
+    "These are the actual limits used by the bot. Nothing is removed when a plan ends — the extra room simply pauses.": "Ini batas sebenarnya yang dipakai bot. Tidak ada yang dihapus saat paket berakhir — ruang ekstra hanya dijeda.",
+    "Perk": "Fitur",
+    "Free": "Gratis",
+    "Saved embeds and containers": "Embed dan container tersimpan",
+    "Extra welcome channels": "Channel welcome tambahan",
+    "Ticket panels per server": "Panel tiket per server",
+    "Ticket types per panel": "Tipe tiket per panel",
+    "Family children": "Anak family",
+    "Economy multiplier": "Pengali ekonomi",
+    "Captcha on lookup, vanity and usernames": "Captcha untuk lookup, vanity, dan username",
+    "Required": "Wajib",
+    "Skipped": "Dilewati",
+    "Own bot avatar, banner and bio": "Avatar, banner, dan bio bot sendiri",
+    "Server / Branding": "Server / Branding",
+    "Snapshot slots": "Slot snapshot",
+    "Standard": "Standar",
+    "Extra": "Ekstra",
+    "How it works": "Cara kerjanya",
+    "Three steps, then it is on.": "Tiga langkah, langsung aktif.",
+    "Choose your plan": "Pilih paketmu",
+    "Server for one community, User for yourself, or Branding if you only want the bot profile.": "Server untuk satu komunitas, User untuk dirimu, atau Branding jika hanya ingin profil bot.",
+    "Pay securely": "Bayar dengan aman",
+    "Checkout accepts PayPal for English and QRIS for Indonesian. You will see the final price before paying.": "Checkout menerima PayPal untuk bahasa Inggris dan QRIS untuk bahasa Indonesia. Harga akhir terlihat sebelum membayar.",
+    "Activate": "Aktifkan",
+    "Use the activation details from checkout with the bot's premium command. Your extra room appears right away.": "Gunakan detail aktivasi dari checkout dengan perintah premium bot. Ruang ekstra langsung muncul.",
+    "Premium payments": "Pembayaran Premium",
+    "— PayPal for English, QRIS for Indonesian. Server Premium includes User Premium for its owner.": "— PayPal untuk bahasa Inggris, QRIS untuk bahasa Indonesia. Server Premium sudah termasuk User Premium untuk pemiliknya.",
+    "Card": "Kartu",
+    "Questions": "Pertanyaan",
+    "Premium FAQ.": "FAQ Premium.",
+    "What is the difference between the three plans?": "Apa bedanya ketiga paket?",
+    "Server Premium upgrades one server and includes bot branding. User Premium follows your account into every server. Branding Premium only unlocks the bot avatar, banner and bio for one server.": "Server Premium meng-upgrade satu server dan termasuk branding bot. User Premium mengikuti akunmu ke setiap server. Branding Premium hanya membuka avatar, banner, dan bio bot untuk satu server.",
+    "Does Server Premium include User Premium?": "Apakah Server Premium termasuk User Premium?",
+    "Yes. The owner of a server with Server Premium also receives every User Premium perk while the server plan is active.": "Ya. Pemilik server dengan Server Premium juga menerima semua benefit User Premium selama paket server aktif.",
+    "Is there a trial?": "Apakah ada trial?",
+    "Yes, a 3-day trial is available through the bot. Start it with the premium command before buying if you want to test the extra limits first.": "Ya, trial 3 hari tersedia melalui bot. Mulai dengan perintah premium sebelum membeli jika ingin mencoba batas ekstra lebih dulu.",
+    "What happens when Premium ends?": "Apa yang terjadi saat Premium berakhir?",
+    "Nothing is deleted. Saved embeds and containers go back to the free limit of 25, extra welcome channels pause, and family size returns to 5 children. Everything resumes when you activate Premium again.": "Tidak ada yang dihapus. Embed dan container tersimpan kembali ke batas gratis 25, channel welcome tambahan dijeda, dan ukuran family kembali ke 5 anak. Semuanya aktif lagi saat Premium diaktifkan kembali.",
+    "Which payment methods work?": "Metode pembayaran apa yang tersedia?",
+    "PayPal for English and QRIS for Indonesian. The checkout shows the method that matches your language and the final price for your plan.": "PayPal untuk bahasa Inggris dan QRIS untuk bahasa Indonesia. Checkout menampilkan metode sesuai bahasamu dan harga akhir paketmu.",
+    "Where do I activate it?": "Di mana cara mengaktifkannya?",
+    "After payment, the checkout gives you activation details. Open the bot and use the premium command in the server or account you want to upgrade.": "Setelah pembayaran, checkout memberikan detail aktivasi. Buka bot dan gunakan perintah premium di server atau akun yang ingin di-upgrade.",
+    "Support server": "Server dukungan",
+    "Plans": "Paket",
+    "Compare perks": "Bandingkan benefit",
+    "More": "Lainnya",
+    "Home": "Beranda",
+    "Docs": "Dokumentasi",
+    "Account": "Akun",
+    "Resources": "Sumber daya",
+    "Privacy Policy": "Kebijakan Privasi",
+    "Terms of Service": "Syarat Layanan",
+    "Seki. All rights reserved.": "Seki. Hak cipta dilindungi.",
+    "Developed by": "Dikembangkan oleh",
+    "Developed by yamno": "Dikembangkan oleh yamno",
+    "Your all-in-one Discord bot for seamless server management and community engagement.": "Bot Discord serba bisa untuk manajemen server dan komunitas yang mulus."
+  };
+
+  const META = {
+    en: { title: "Seki Premium — Plans & perks", desc: "Seki Premium plans: Server, User and Branding. More saved panels, extra welcome channels, bigger family, 1.5x economy and custom bot branding." },
+    id: { title: "Seki Premium — Paket & benefit", desc: "Paket Seki Premium: Server, User, dan Branding. Lebih banyak panel tersimpan, channel welcome tambahan, family lebih besar, ekonomi 1.5x, dan branding bot kustom." }
+  };
+
+  const textNodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent || /^(SCRIPT|STYLE|CODE|PRE)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  const originalText = new Map();
+
+  function applyLang(lang) {
+    if (lang === "id") {
+      for (const node of textNodes) {
+        const raw = node.nodeValue;
+        const key = raw.trim().replace(/\s+/g, " ");
+        if (!Object.prototype.hasOwnProperty.call(ID_TEXT, key)) continue;
+        if (!originalText.has(node)) originalText.set(node, raw);
+        const lead = raw.match(/^\s*/)[0];
+        const trail = raw.match(/\s*$/)[0];
+        node.nodeValue = lead + ID_TEXT[key] + trail;
+      }
+    } else {
+      for (const [node, raw] of originalText) node.nodeValue = raw;
+    }
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", META[lang].desc);
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      const on = btn.dataset.lang === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  if (new URLSearchParams(location.search).get("lang") === "id") applyLang("id");
+</script>
+</body>
+</html>

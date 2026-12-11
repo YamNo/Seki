@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — AFK helpers shared by the commands and the message listener.
 
 const { ContainerBuilder, TextDisplayBuilder, MessageFlags } = require('discord.js');

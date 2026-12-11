@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — generated banner images ("you're the 194th member") for welcome, embeds and containers.
 // Users just write a variable such as {banner} or {banner.red} as an image link; the bot draws the
 // picture at send time and attaches it.
@@ -49,7 +49,7 @@ async function render({ theme, kind, user, guild, count }) {
     const ctx = canvas.getContext('2d');
 
     // 1. page: theme gradient, the avatar as a very soft wash, hairline frame
-    K.page(ctx, W, H, { top: U.mix(deep, tint, 0.14), bottom: deep, tagLeft: kind === 'b' ? 'paw / farewell' : 'paw / welcome', tagRight: 'paw', radius: 26 });
+    K.page(ctx, W, H, { top: U.mix(deep, tint, 0.14), bottom: deep, tagLeft: kind === 'b' ? 'seki / farewell' : 'seki / welcome', tagRight: 'seki', radius: 26 });
     let avatar = null;
     try {
         avatar = await loadImage(user.displayAvatarURL({ extension: 'png', size: 256, forceStatic: true }));

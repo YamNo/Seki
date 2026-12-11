@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Jail — who is jailed, with the roles to give back when they are let out.
 
 const { DataTypes } = require('sequelize');

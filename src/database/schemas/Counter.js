@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Counter channels: voice channels whose name shows a live number.
 
 const { DataTypes } = require('sequelize');

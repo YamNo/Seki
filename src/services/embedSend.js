@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // @file embedSend.js
 // Sending saved embeds: /embed send, builder "Send", {embed:name} in welcome/farewell.
 

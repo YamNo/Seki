@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : readyTickets
 // paw — starts the ticket automation sweeper once the bot is ready.
 

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — honeypot
 // honeypot setup              create a #honeypot channel and arm it
 // honeypot add #channel       arm an existing channel

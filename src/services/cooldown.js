@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const DEFAULT_COOLDOWN_MS = 3000;
 

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { openNews } = require('../../services/newsBrowser');
 const { NEWS_TOPICS, searchNews } = require('../../services/newsFeeds');

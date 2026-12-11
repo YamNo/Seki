@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // @file kg.js
 
 const {

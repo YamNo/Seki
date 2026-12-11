@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · levels. XP per member per server, reward roles, ignored channels/roles and XP boosts.
 
 const { pool, getOne, getAll, run } = require('./pg');

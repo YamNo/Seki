@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · ,domain  ·  /domain
 // lookup <domain>        registration details (RDAP)       dns <domain> [type]   DNS records
 // ssl <domain>           certificate details               ip <domain>           addresses it points to

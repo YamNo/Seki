@@ -1,5 +1,5 @@
 {
-  "name": "paw",
+  "name": "seki",
   "version": "2.15.0",
   "main": "src/bootstrap.js",
   "scripts": {
@@ -14,9 +14,9 @@
     "antinuke",
     "bot"
   ],
-  "author": "Cosmin <https://cosmin.bond>",
+  "author": "yamno",
   "license": "ISC",
-  "description": "Paw, a multipurpose Discord bot: moderation, security, levels, economy, music and more",
+  "description": "Seki, a multipurpose Discord bot: moderation, security, levels, economy, music and more",
   "overrides": {
     "form-data": "^4.0.0"
   },
@@ -41,6 +41,5 @@
   },
   "engines": {
     "node": ">=20"
-  },
-  "homepage": "https://cosmin.bond"
+  }
 }

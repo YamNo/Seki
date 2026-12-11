@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · process restart
 // perform(client, info)  closes Discord + the database and brings the bot back up.
 // announce(client)       runs once after start-up and turns the "Rebooting" message into "Back online".

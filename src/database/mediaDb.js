@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // @file mediaDb.js
 
 const { pool, getOne, getAll, run } = require('./pg');

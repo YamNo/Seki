@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { Events, MessageFlags, ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize } = require('discord.js');
 const botLogger = require('../services/botLogger');

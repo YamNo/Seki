@@ -1,0 +1,42 @@
+[2026-12-11 06:36:50] [OK] emojis.json updated — 119 key(s) rewritten with new IDs
+[2026-12-11 06:36:52] [ERR] Uncaught exception: EBADF: bad file descriptor, write
+[2026-12-11 06:37:34] [LOAD] Command modules
+[2026-12-11 06:37:35] [OK] Command modules loaded (29 commands)
+[2026-12-11 06:37:35] [LOAD] Prefix command modules
+[2026-12-11 06:37:36] [OK] Prefix command modules loaded (243 commands)
+[2026-12-11 06:37:36] [LOAD] Hybrid command modules
+[2026-12-11 06:37:36] [OK] Hybrid command modules loaded (85 commands)
+[2026-12-11 06:37:36] [LOAD] Event handlers
+[2026-12-11 06:37:37] [OK] Event handlers ready — 24 events · logging, antinuke, automod, welcome, farewell, snipe, jail, verify, twitch, feeds, lookup, economy, games, birthdays, levels, counters, bump reminder
+[2026-12-11 06:37:37] [LOAD] Database connection
+[2026-12-11 06:37:38] [ERR] Database initialization failed: getaddrinfo ENOTFOUND host
+[2026-12-11 07:06:20] [LOAD] Command modules
+[2026-12-11 07:06:21] [OK] Command modules loaded (29 commands)
+[2026-12-11 07:06:21] [LOAD] Prefix command modules
+[2026-12-11 07:06:22] [OK] Prefix command modules loaded (243 commands)
+[2026-12-11 07:06:22] [LOAD] Hybrid command modules
+[2026-12-11 07:06:22] [OK] Hybrid command modules loaded (85 commands)
+[2026-12-11 07:06:22] [LOAD] Event handlers
+[2026-12-11 07:06:22] [OK] Event handlers ready — 24 events · logging, antinuke, automod, welcome, farewell, snipe, jail, verify, twitch, feeds, lookup, economy, games, birthdays, levels, counters, bump reminder
+[2026-12-11 07:06:22] [LOAD] Database connection
+[2026-12-11 07:06:24] [ERR] Database initialization failed: getaddrinfo ENOTFOUND host
+[2026-12-11 07:08:35] [LOAD] Command modules
+[2026-12-11 07:08:35] [OK] Command modules loaded (29 commands)
+[2026-12-11 07:08:35] [LOAD] Prefix command modules
+[2026-12-11 07:08:36] [OK] Prefix command modules loaded (243 commands)
+[2026-12-11 07:08:36] [LOAD] Hybrid command modules
+[2026-12-11 07:08:36] [OK] Hybrid command modules loaded (85 commands)
+[2026-12-11 07:08:36] [LOAD] Event handlers
+[2026-12-11 07:08:36] [OK] Event handlers ready — 24 events · logging, antinuke, automod, welcome, farewell, snipe, jail, verify, twitch, feeds, lookup, economy, games, birthdays, levels, counters, bump reminder
+[2026-12-11 07:08:36] [LOAD] Database connection
+[2026-12-11 07:08:36] [ERR] Database initialization failed: getaddrinfo ENOTFOUND seki-andiantonanok-7fba.f.aivencloud.com
+[2026-12-11 07:20:04] [LOAD] Command modules
+[2026-12-11 07:20:05] [OK] Command modules loaded (29 commands)
+[2026-12-11 07:20:05] [LOAD] Prefix command modules
+[2026-12-11 07:20:05] [OK] Prefix command modules loaded (243 commands)
+[2026-12-11 07:20:05] [LOAD] Hybrid command modules
+[2026-12-11 07:20:05] [OK] Hybrid command modules loaded (85 commands)
+[2026-12-11 07:20:05] [LOAD] Event handlers
+[2026-12-11 07:20:05] [OK] Event handlers ready — 24 events · logging, antinuke, automod, welcome, farewell, snipe, jail, verify, twitch, feeds, lookup, economy, games, birthdays, levels, counters, bump reminder
+[2026-12-11 07:20:05] [LOAD] Database connection
+[2026-12-11 07:20:06] [ERR] Database initialization failed: self-signed certificate in certificate chain

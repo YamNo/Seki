@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : uptime
 
 const i18n = require('../../../localization');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Join DM — the message every new member gets in their DMs.
 
 const { DataTypes } = require('sequelize');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · music
 // require('./services/music').init(client)   // before login
 // require('./services/music').start(client)  // once the client is ready

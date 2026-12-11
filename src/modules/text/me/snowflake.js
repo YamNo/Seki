@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · tool: snowflake (works in DMs)
 
 module.exports = require('../../../services/me/tools').build('snowflake');

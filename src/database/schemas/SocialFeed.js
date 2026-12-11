@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // New-post alerts: one row per (server, platform, account).
 
 const { DataTypes } = require('sequelize');

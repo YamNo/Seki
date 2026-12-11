@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, SectionBuilder, ThumbnailBuilder, MessageFlags } = require('discord.js');
 const config = require('../../../settings');

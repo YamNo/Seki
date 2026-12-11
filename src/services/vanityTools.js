@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · vanity invite checks and the watcher that tells people when a code frees up.
 // Uses Discord's public invite lookup, so no login and no user token are involved.
 
@@ -11,7 +11,7 @@ const API = 'https://discord.com/api/v10/invites/';
 
 function clean(input) {
   const s = String(input ?? '').trim().replace(/^(https?:\/\/)?(www\.)?(discord\.gg|discord(app)?\.com\/invite)\//i, '').replace(/^\/+|\/+$/g, '').split(/[/?#\s]/)[0];
-  if (!CODE_RE.test(s)) throw new LookupError('A vanity code is 2 to 32 letters, numbers or hyphens, like `paw`.');
+  if (!CODE_RE.test(s)) throw new LookupError('A vanity code is 2 to 32 letters, numbers or hyphens, like `seki`.');
   return s.toLowerCase();
 }
 

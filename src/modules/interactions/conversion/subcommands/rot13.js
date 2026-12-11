@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // @file rot13.js
 
 const {

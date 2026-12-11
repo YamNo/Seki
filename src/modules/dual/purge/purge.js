@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const { SlashCommandBuilder, PermissionFlagsBits, AttachmentBuilder } = require('discord.js');
 const {

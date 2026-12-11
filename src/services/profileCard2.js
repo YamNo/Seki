@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · member profile card. Banner on top, round avatar, name, tagline, short description and three details
 // (location, age, profession). Everything on it is the member's own: text, banner picture and theme.
 
@@ -104,7 +104,7 @@ async function renderProfile(o) {
     const socials = (o.socials ?? []).slice(0, 3).map((s) => s.platform);
     ctx.save();
     U.rr(ctx, 0, 0, W, H - cut, 30); ctx.clip();
-    K.page(ctx, W, H - cut, { top: T.top, bottom: T.bottom, art: banner ? null : avatar, light: !T.dark, tagLeft: 'paw / profile', tagRight: socials.length ? socials.join(' / ') : 'paw' });
+    K.page(ctx, W, H - cut, { top: T.top, bottom: T.bottom, art: banner ? null : avatar, light: !T.dark, tagLeft: 'seki / profile', tagRight: socials.length ? socials.join(' / ') : 'seki' });
     const BH = 270;
     if (banner) {
         ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, BH); ctx.clip();

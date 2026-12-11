@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · /feedback  setup · panel · stats · config · reset
 
 const { SlashCommandBuilder } = require('discord.js');

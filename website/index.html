@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seki — Your all-in-one Discord bot</title>
+<meta name="description" content="Seki is a multipurpose Discord bot for moderation, security, levels, economy, music, analytics and community tools.">
+<meta property="og:title" content="Seki — Your all-in-one Discord bot">
+<meta property="og:description" content="Moderation, security, levels, economy, music and more. One clean bot for your whole server.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/help-banner.png">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0709;
+    --bg-soft: #110a0f;
+    --panel: rgba(255, 255, 255, 0.035);
+    --panel-strong: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 143, 188, 0.32);
+    --text: #f7eef3;
+    --muted: #bda9b5;
+    --pink: #ff8fbc;
+    --pink-soft: #ffc7dd;
+    --lav: #b399ff;
+    --mint: #baffee;
+    --gold: #ffd9a0;
+    --radius: 22px;
+    --max: 1180px;
+    --font: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(1100px 620px at 12% -6%, rgba(255, 143, 188, 0.16), transparent 60%),
+      radial-gradient(900px 560px at 92% 8%, rgba(179, 153, 255, 0.13), transparent 62%),
+      radial-gradient(800px 600px at 50% 110%, rgba(186, 255, 238, 0.07), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; }
+  ::selection { background: rgba(255, 143, 188, 0.28); color: #fff; }
+
+  .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; position: relative; z-index: 1; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 7, 9, 0.68);
+    border-bottom: 1px solid transparent;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    transition: border-color 180ms ease, background 180ms ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); background: rgba(11, 7, 9, 0.86); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -0.02em; font-size: 19px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 11px;
+    display: grid; place-items: center; position: relative; overflow: hidden;
+    background: linear-gradient(140deg, #ff9ec6, #8f6ae8);
+    box-shadow: 0 8px 22px rgba(255, 143, 188, 0.22);
+    font-size: 19px; font-weight: 800; color: #fff6fa;
+  }
+  .brand-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a {
+    padding: 9px 13px; border-radius: 10px; color: var(--muted);
+    font-size: 14.5px; font-weight: 500;
+    transition: color 160ms ease, background 160ms ease;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .lang { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: 600 12px/1 var(--mono); padding: 7px 9px; border-radius: 7px; cursor: pointer; transition: color 150ms ease, background 150ms ease; }
+  .lang button.active { background: rgba(255, 143, 188, 0.16); color: var(--pink-soft); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    height: 46px; padding: 0 20px; border-radius: 13px;
+    font: 600 15px/1 var(--font); letter-spacing: -0.01em;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+    white-space: nowrap;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff9ec6, #d98ad0 52%, #8f6ae8);
+    color: #1a0b13; font-weight: 700;
+    box-shadow: 0 12px 30px rgba(255, 143, 188, 0.22);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(255, 143, 188, 0.3); }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.04); border-color: var(--line); color: var(--text);
+  }
+  .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); }
+  .btn-sm { height: 40px; padding: 0 15px; border-radius: 11px; font-size: 14px; }
+
+  .hero { padding: 92px 0 46px; }
+  .hero-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 64px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 8px 13px; border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 143, 188, 0.08);
+    color: var(--pink-soft); font: 700 11px/1 var(--mono); letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--mint);
+    box-shadow: 0 0 10px rgba(186, 255, 238, 0.9);
+  }
+  h1 {
+    margin: 22px 0 18px;
+    font-size: clamp(64px, 9vw, 116px);
+    line-height: 0.92; letter-spacing: -0.055em; font-weight: 800;
+    background: linear-gradient(120deg, #fff5f9 8%, #ffd0e2 42%, #ff8fbc 68%, #b399ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { max-width: 530px; margin: 0 0 30px; color: var(--muted); font-size: 18.5px; line-height: 1.65; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+    color: rgba(247, 238, 243, 0.75); font: 400 12px/1 var(--mono); letter-spacing: 0.02em;
+  }
+
+  .bot-card {
+    position: relative; border-radius: 26px; padding: 1px;
+    background: linear-gradient(155deg, rgba(255, 143, 188, 0.42), rgba(179, 153, 255, 0.16) 38%, rgba(255, 255, 255, 0.06) 70%);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+    animation: float 9s ease-in-out infinite;
+  }
+  @keyframes float { 0%, 100% { transform: perspective(1200px) rotateY(-4deg) rotateX(2deg) translateY(0); } 50% { transform: perspective(1200px) rotateY(-4deg) rotateX(2deg) translateY(-10px); } }
+  .bot-inner { border-radius: 25px; overflow: hidden; background: #0f090d; }
+  .bot-banner {
+    height: 132px; display: grid; place-items: center; position: relative; overflow: hidden;
+    background:
+      radial-gradient(420px 180px at 18% 0%, rgba(255, 143, 188, 0.4), transparent 70%),
+      radial-gradient(380px 200px at 90% 100%, rgba(179, 153, 255, 0.3), transparent 70%),
+      linear-gradient(140deg, #1c0d16, #120a11 55%, #1c1024);
+  }
+  .bot-banner::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(circle at 50% 50%, black, transparent 78%);
+  }
+  .bot-banner span {
+    font: 700 40px/1 var(--font); letter-spacing: 0.32em; color: rgba(255, 240, 247, 0.92);
+    text-shadow: 0 0 34px rgba(255, 143, 188, 0.45);
+    transform: translateX(0.16em);
+  }
+  .bot-body { padding: 0 22px 22px; }
+  .bot-avatar {
+    width: 66px; height: 66px; border-radius: 19px; margin-top: -33px; overflow: hidden;
+    display: grid; place-items: center; position: relative;
+    background: linear-gradient(140deg, #ff9ec6, #8f6ae8);
+    border: 4px solid #0f090d;
+    font: 800 32px/1 var(--font); color: #fff6fa;
+    box-shadow: 0 10px 26px rgba(255, 143, 188, 0.28);
+  }
+  .bot-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .bot-title { display: flex; align-items: center; gap: 8px; margin: 12px 0 3px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .verified {
+    width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(140deg, #ff9ec6, #b399ff); color: #160a12;
+  }
+  .verified svg { width: 11px; height: 11px; }
+  .bot-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  .mock-row {
+    display: flex; align-items: center; gap: 11px;
+    padding: 11px 12px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.055);
+    margin-bottom: 8px;
+  }
+  .mock-row code {
+    font: 700 12px/1 var(--mono); color: var(--pink-soft);
+    background: rgba(255, 143, 188, 0.09); border: 1px solid rgba(255, 143, 188, 0.18);
+    padding: 5px 7px; border-radius: 7px;
+  }
+  .mock-row span { color: rgba(247, 238, 243, 0.66); font-size: 13px; }
+  .mock-actions { display: flex; gap: 8px; margin-top: 15px; }
+  .mock-btn {
+    flex: 1; text-align: center; padding: 10px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04); color: var(--text);
+  }
+  .mock-btn.accent { background: linear-gradient(135deg, #ff9ec6, #8f6ae8); color: #1a0b13; border-color: transparent; }
+
+  .section { padding: 82px 0 0; }
+  .section-head { max-width: 660px; margin-bottom: 38px; }
+  .kicker { font: 700 11px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 14px; }
+  h2 { margin: 0 0 14px; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    padding: 26px 24px 25px; border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--line);
+    transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(280px 160px at 20% 0%, rgba(255, 143, 188, 0.1), transparent 70%);
+    opacity: 0; transition: opacity 220ms ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(255, 143, 188, 0.24); background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)); }
+  .card:hover::before { opacity: 1; }
+  .icon-tile {
+    width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+    background: rgba(255, 143, 188, 0.1); border: 1px solid rgba(255, 143, 188, 0.2);
+    color: var(--pink-soft); margin-bottom: 18px; position: relative;
+  }
+  .icon-tile svg { width: 21px; height: 21px; }
+  .card h3 { margin: 0 0 9px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; position: relative; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.65; position: relative; }
+
+  .split { display: grid; grid-template-columns: 1fr 0.92fr; gap: 40px; align-items: center; }
+  .terminal {
+    border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+    background: #0d080b; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 7px; padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.025);
+  }
+  .term-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .term-bar i:nth-child(1) { background: #ff7a85; }
+  .term-bar i:nth-child(2) { background: #ffd9a0; }
+  .term-bar i:nth-child(3) { background: #6fe0a6; }
+  .term-bar span { margin-left: auto; font: 400 11px/1 var(--mono); color: rgba(247, 238, 243, 0.35); }
+  .term-body { padding: 20px 20px 22px; font: 400 13.5px/2.05 var(--mono); }
+  .term-body .ln { display: block; color: rgba(247, 238, 243, 0.62); }
+  .term-body .p { color: var(--mint); }
+  .term-body .c { color: var(--pink-soft); }
+  .term-body .ok { color: #6fe0a6; }
+  .term-body .dim { color: rgba(247, 238, 243, 0.3); }
+
+  .checks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .checks li { display: flex; gap: 11px; align-items: flex-start; color: rgba(247, 238, 243, 0.78); font-size: 15px; line-height: 1.5; }
+  .checks svg { width: 19px; height: 19px; flex: none; margin-top: 2px; color: var(--mint); }
+
+  .premium-card {
+    position: relative; border-radius: 26px; padding: 1px;
+    background: linear-gradient(150deg, rgba(255, 143, 188, 0.55), rgba(179, 153, 255, 0.3) 45%, rgba(255, 255, 255, 0.06));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  }
+  .premium-inner {
+    display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 34px;
+    border-radius: 25px; padding: 38px 38px 34px;
+    background:
+      radial-gradient(560px 300px at 0% 0%, rgba(255, 143, 188, 0.1), transparent 70%),
+      radial-gradient(500px 300px at 100% 100%, rgba(179, 153, 255, 0.1), transparent 70%),
+      #100a0e;
+  }
+  .premium-label { display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .premium-inner h2 { font-size: clamp(30px, 3.6vw, 42px); }
+  .premium-inner .price-line { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 8px; }
+  .price-line b { font-size: 30px; letter-spacing: -0.03em; }
+  .price-line span { color: var(--muted); font-size: 14px; }
+  .premium-copy { color: var(--muted); font-size: 15px; margin: 0 0 24px; line-height: 1.65; }
+  .payments {
+    margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .payments span { color: rgba(247, 238, 243, 0.45); font-size: 12.5px; margin-right: 2px; }
+  .pay-pill {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04); font: 400 11.5px/1 var(--mono); color: rgba(247, 238, 243, 0.72);
+  }
+
+  .vote-card {
+    display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+    border-radius: 24px; padding: 32px 34px; border: 1px solid var(--line);
+    background:
+      radial-gradient(520px 220px at 0% 50%, rgba(255, 143, 188, 0.14), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  }
+  .vote-card h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 8px; }
+  .vote-card p { margin: 0; color: var(--muted); font-size: 15px; max-width: 640px; }
+  .heart {
+    width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+    background: linear-gradient(140deg, rgba(255, 143, 188, 0.22), rgba(179, 153, 255, 0.18));
+    border: 1px solid rgba(255, 143, 188, 0.3); color: var(--pink-soft); margin-bottom: 16px;
+  }
+  .heart svg { width: 26px; height: 26px; }
+
+  .faq { display: grid; gap: 10px; max-width: 880px; }
+  details {
+    border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.028);
+    padding: 0 20px; transition: border-color 180ms ease, background 180ms ease;
+  }
+  details:hover { border-color: rgba(255, 255, 255, 0.16); }
+  details[open] { border-color: rgba(255, 143, 188, 0.24); background: rgba(255, 255, 255, 0.04); }
+  summary {
+    cursor: pointer; list-style: none; padding: 18px 0; font-weight: 500; font-size: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 22px/1 var(--font); color: var(--pink); transition: transform 180ms ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.65; max-width: 730px; }
+
+  footer { margin-top: 92px; border-top: 1px solid var(--line); padding: 40px 0 46px; }
+  .foot-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 36px; flex-wrap: wrap; }
+  .foot-brand p { margin: 12px 0 0; color: var(--muted); font-size: 14px; max-width: 300px; }
+  .foot-links { display: flex; gap: 54px; flex-wrap: wrap; }
+  .foot-col h4 { margin: 0 0 12px; font: 700 10.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 238, 243, 0.45); }
+  .foot-col a { display: block; color: var(--muted); font-size: 14px; padding: 4px 0; transition: color 150ms ease; }
+  .foot-col a:hover { color: var(--pink-soft); }
+  .foot-bottom { margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.055); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: rgba(247, 238, 243, 0.4); font-size: 12.5px; }
+  .foot-bottom a { color: rgba(255, 199, 221, 0.72); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms cubic-bezier(.2,.7,.2,1), transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .split, .premium-inner { grid-template-columns: 1fr; }
+    .hero-grid { gap: 46px; }
+    .bot-card { max-width: 520px; transform: none; animation: none; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .premium-inner { padding: 30px 26px; }
+    .vote-card { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 34px); }
+    .nav-links { display: none; }
+    .nav-inner { height: 64px; }
+    .hero { padding-top: 62px; }
+    .grid { grid-template-columns: 1fr; }
+    .section { padding-top: 62px; }
+    .cta-row .btn { flex: 1; }
+    .terminal .term-body { font-size: 12px; }
+    .foot-links { gap: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Seki home">
+      <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+      <span>Seki</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#commands">Commands</a>
+      <a href="#premium">Premium</a>
+      <a href="docs.html">Docs</a>
+      <a href="account.html">Account</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <a class="btn btn-sm btn-ghost" data-link="support" href="#" target="_blank" rel="noopener">
+        Support
+      </a>
+      <a class="btn btn-sm btn-primary" data-link="invite" href="#" target="_blank" rel="noopener">
+        Add to Discord
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Discord bot</span>
+        <h1>Seki</h1>
+        <p class="lede">
+          Your all-in-one Discord bot for <strong>seamless server management</strong> and
+          <strong>community engagement</strong>. Moderation, security, levels, economy, music and
+          analytics — clean, fast and ready in one invite.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-link="invite" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add Seki to Discord
+          </a>
+          <a class="btn btn-ghost" data-link="support" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Join support server
+          </a>
+        </div>
+        <div class="chips" aria-label="Core areas">
+          <span class="chip">moderation</span>
+          <span class="chip">security</span>
+          <span class="chip">levels</span>
+          <span class="chip">economy</span>
+          <span class="chip">music</span>
+          <span class="chip">analytics</span>
+        </div>
+      </div>
+
+      <aside class="bot-card" aria-label="Seki help menu preview">
+        <div class="bot-inner">
+          <div class="bot-banner"><span>SEKI</span></div>
+          <div class="bot-body">
+            <div class="bot-avatar"><span>S</span><img src="assets/icon.png" alt="" data-fallback></div>
+            <div class="bot-title">
+              Seki
+              <span class="verified" aria-label="Verified application">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              </span>
+            </div>
+            <p class="bot-sub">Your all-in-one Discord companion.</p>
+            <div class="mock-row"><code>,help</code><span>Browse every command</span></div>
+            <div class="mock-row"><code>/play</code><span>Music in your voice channel</span></div>
+            <div class="mock-row"><code>/antinuke</code><span>Lock down your server</span></div>
+            <div class="mock-actions">
+              <span class="mock-btn accent">Website</span>
+              <span class="mock-btn">Support</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap" id="features">
+    <div class="section-head reveal">
+      <div class="kicker">Everything in one bot</div>
+      <h2>Built for servers that want it all.</h2>
+      <p>Six modules, one clean interface. Use commands with the default <code>,</code> prefix or as slash commands — whichever fits your server.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>Moderation &amp; security</h3>
+        <p>Antinuke, antiraid, lockdown, permission guard, automod, logging, purge, snipe and tickets with proof images.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg>
+        </div>
+        <h3>Levels &amp; community</h3>
+        <p>Rank cards, profiles, welcome and farewell banners, giveaways, birthdays, reaction roles, counters and more.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <h3>Music</h3>
+        <p>Lavalink playback with queues, filters, playlists, favorites, autoplay, 24/7 mode and synced lyrics.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2a2.4 2.4 0 0 0-2.2-1.2c-1.3 0-2.3.8-2.3 1.9 0 2.9 4.9 1.5 4.9 4.3 0 1.1-1 1.9-2.5 1.9a2.6 2.6 0 0 1-2.5-1.4M12 6.5v11"/></svg>
+        </div>
+        <h3>Economy &amp; games</h3>
+        <p>Wallets, daily rewards, a live stock market, mini games, roleplay, reminders, todo lists and leaderboards.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 3-4 3 3 5-7"/></svg>
+        </div>
+        <h3>Analytics</h3>
+        <p>Server overview, message and voice activity, membership growth and per-member stats, rendered as clean charts.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 16.5 20 19l2.5 1-2.5 1-1 2.5-1-2.5L15.5 20l2.5-1Z"/></svg>
+        </div>
+        <h3>Lookups &amp; AI</h3>
+        <p>Instagram, TikTok, X, Reddit, YouTube, Twitch and GitHub lookups, plus AI chat, image generation and text to speech.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="commands">
+    <div class="split">
+      <div class="reveal">
+        <div class="kicker">Simple to use</div>
+        <h2>Prefix or slash. Your call.</h2>
+        <p style="color: var(--muted); font-size: 17px; line-height: 1.65; margin: 0 0 26px;">
+          The default prefix is <code style="color: var(--pink-soft); font-family: var(--mono); font-size: 15px;">,</code>
+          and it can be changed per server. Most commands also work as slash commands, with autocomplete and clean permission checks.
+        </p>
+        <ul class="checks">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            Components V2 interface with buttons, menus and modals
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            Per-server language, prefix and feature settings
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            PostgreSQL-backed storage, tables created on first start
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            Free core features, optional Premium extras
+          </li>
+        </ul>
+      </div>
+      <div class="terminal reveal" aria-label="Example command list">
+        <div class="term-bar"><i></i><i></i><i></i><span>seki</span></div>
+        <div class="term-body">
+          <span class="ln"><span class="p">,</span><span class="c">help</span> <span class="dim">— every command, one menu</span></span>
+          <span class="ln"><span class="p">,</span><span class="c">profile</span> <span class="dim">— your profile card</span></span>
+          <span class="ln"><span class="p">,</span><span class="c">rank</span> <span class="dim">— your level card</span></span>
+          <span class="ln"><span class="p">/</span><span class="c">play</span> <span class="dim">never gonna give you up</span></span>
+          <span class="ln"><span class="p">/</span><span class="c">antinuke</span> <span class="dim">— protect the server</span></span>
+          <span class="ln"><span class="p">/</span><span class="c">confess</span> <span class="dim">— anonymous confession</span></span>
+          <span class="ln"><span class="ok">✓</span> <span class="dim">ready in every server</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="premium">
+    <div class="premium-card reveal">
+      <div class="premium-inner">
+        <div>
+          <div class="premium-label">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.4 6.2L21 10l-5 4.4 1.5 6.6L12 17.5 6.5 21 8 14.4 3 10l6.6-.8Z"/></svg>
+            Seki Premium
+          </div>
+          <h2>Make Seki truly yours.</h2>
+          <p class="premium-copy">
+            Unlock the extra layer for servers and users who want more. Custom branding, more room for
+            saved panels, extra welcome channels and stronger economy perks — all without losing the free features.
+          </p>
+          <div class="price-line"><b>Premium</b><span>· see plans &amp; pricing</span></div>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="premium.html#plans">
+              See plans
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="checkout.html?plan=server">Checkout</a>
+          </div>
+          <div class="payments">
+            <span>Premium payments</span>
+            <span class="pay-pill">PayPal</span>
+            <span class="pay-pill">QRIS</span>
+          </div>
+        </div>
+        <div>
+          <ul class="checks" style="gap: 15px;">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Custom bot name, avatar, banner and bio per server</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>More saved embeds and containers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Extra welcome and farewell channels</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>More family children</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>2× economy and no captcha</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>More snapshots</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="vote">
+    <div class="vote-card reveal">
+      <div>
+        <div class="heart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        </div>
+        <h2>Vote for Seki.</h2>
+        <p>Every vote helps more servers discover Seki and keeps the free features free. Vote on top.gg and come back every 12 hours.</p>
+      </div>
+      <a class="btn btn-primary" data-link="vote" href="#" target="_blank" rel="noopener">
+        Vote now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq">
+    <div class="section-head reveal">
+      <div class="kicker">Good to know</div>
+      <h2>Frequently asked questions.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>How do I add Seki to my server?</summary>
+        <p>Click “Add to Discord”, choose the server you manage, and authorize the requested permissions. You need Manage Server on that server to invite a bot.</p>
+      </details>
+      <details class="reveal">
+        <summary>What prefix does Seki use?</summary>
+        <p>The default prefix is <code>,</code>. Change it per server with the prefix command. Most features also work as slash commands, so you can keep using <code>/</code> without remembering a prefix.</p>
+      </details>
+      <details class="reveal">
+        <summary>Does Seki need Administrator?</summary>
+        <p>No. Core commands work with normal permissions. Security features such as antinuke, the permission guard and logging need elevated permissions like View Audit Log, Manage Roles and Ban Members. Grant what you actually use.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is there a free plan?</summary>
+        <p>Yes. Moderation, community tools, levels, economy, music and analytics are available without Premium. Premium adds custom branding, more saved panels, extra welcome channels and stronger economy perks.</p>
+      </details>
+      <details class="reveal">
+        <summary>How does Premium payment work?</summary>
+        <p>Premium is paid through the checkout linked from the Premium section. Payment methods are PayPal for English and QRIS for Indonesian. After payment you receive the activation details for your server or user.</p>
+      </details>
+      <details class="reveal">
+        <summary>Music is not playing. What should I check?</summary>
+        <p>Music runs through Lavalink. Make sure the music node is configured and reachable, then join a voice channel and use <code>/play</code>. If the node is offline, the bot still works — only music is unavailable.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Seki home">
+          <span class="brand-mark"><span>S</span><img src="assets/icon.png" alt="" data-fallback></span>
+          <span>Seki</span>
+        </a>
+        <p>Your all-in-one Discord bot for seamless server management and community engagement.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Bot</h4>
+          <a data-link="invite" href="#" target="_blank" rel="noopener">Add to Discord</a>
+          <a data-link="support" href="#" target="_blank" rel="noopener">Support server</a>
+          <a href="#features">Features</a>
+          <a href="#commands">Commands</a>
+        </div>
+        <div class="foot-col">
+          <h4>Premium</h4>
+          <a href="premium.html#plans">Plans</a>
+          <a href="premium.html#compare">Compare perks</a>
+          <a href="checkout.html">Checkout</a>
+          <a data-link="vote" href="#" target="_blank" rel="noopener">Vote</a>
+        </div>
+        <div class="foot-col">
+          <h4>Resources</h4>
+          <a href="docs.html">Docs</a>
+          <a href="account.html">Account</a>
+          <a href="#faq">FAQ</a>
+          <a href="#top">Back to top</a>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Seki. All rights reserved.</span>
+      <span>Developed by yamno</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const LINKS = {
+    invite: "https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands",
+    support: "https://discord.gg/YOUR_INVITE",
+    vote: "https://top.gg/bot/YOUR_BOT_ID/vote"
+  };
+
+  document.querySelectorAll("[data-link]").forEach((el) => {
+    const target = LINKS[el.dataset.link];
+    if (target) el.href = target;
+  });
+
+  document.querySelectorAll("img[data-fallback]").forEach((img) => {
+    const drop = () => img.remove();
+    img.addEventListener("error", drop);
+    if (img.complete && !img.naturalWidth) drop();
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    items.forEach((el) => io.observe(el));
+  }
+
+  const ID_TEXT = {
+    "Discord bot": "Bot Discord",
+    "Features": "Fitur",
+    "Commands": "Perintah",
+    "Support": "Dukungan",
+    "Add to Discord": "Tambahkan ke Discord",
+    "Your all-in-one Discord bot for": "Bot Discord serba bisa untuk",
+    "seamless server management": "manajemen server yang mulus",
+    "and": "dan",
+    "community engagement": "keterlibatan komunitas",
+    ". Moderation, security, levels, economy, music and analytics — clean, fast and ready in one invite.": ". Moderasi, keamanan, level, ekonomi, musik, dan analitik — rapi, cepat, dan siap lewat satu undangan.",
+    "Add Seki to Discord": "Undang Seki ke Discord",
+    "Join support server": "Masuk server dukungan",
+    "moderation": "moderasi",
+    "security": "keamanan",
+    "levels": "level",
+    "economy": "ekonomi",
+    "music": "musik",
+    "analytics": "analitik",
+    "Your all-in-one Discord companion.": "Teman Discord serba bisa untukmu.",
+    "Browse every command": "Lihat semua perintah",
+    "Music in your voice channel": "Musik di voice channel",
+    "Lock down your server": "Amankan servermu",
+    "Everything in one bot": "Semua dalam satu bot",
+    "Built for servers that want it all.": "Dibuat untuk server yang ingin semuanya.",
+    "Six modules, one clean interface. Use commands with the default": "Enam modul, satu antarmuka rapi. Gunakan perintah dengan prefix default",
+    "prefix or as slash commands — whichever fits your server.": "atau sebagai slash command — sesuai kebutuhan servermu.",
+    "Moderation & security": "Moderasi & keamanan",
+    "Antinuke, antiraid, lockdown, permission guard, automod, logging, purge, snipe and tickets with proof images.": "Antinuke, antiraid, lockdown, permission guard, automod, logging, purge, snipe, dan tiket dengan bukti gambar.",
+    "Levels & community": "Level & komunitas",
+    "Rank cards, profiles, welcome and farewell banners, giveaways, birthdays, reaction roles, counters and more.": "Kartu rank, profil, banner selamat datang dan perpisahan, giveaway, ulang tahun, reaction role, counter, dan lainnya.",
+    "Music": "Musik",
+    "Lavalink playback with queues, filters, playlists, favorites, autoplay, 24/7 mode and synced lyrics.": "Pemutaran Lavalink dengan queue, filter, playlist, favorit, autoplay, mode 24/7, dan lirik sinkron.",
+    "Economy & games": "Ekonomi & game",
+    "Wallets, daily rewards, a live stock market, mini games, roleplay, reminders, todo lists and leaderboards.": "Dompet, reward harian, pasar saham live, mini game, roleplay, pengingat, daftar tugas, dan leaderboard.",
+    "Analytics": "Analitik",
+    "Server overview, message and voice activity, membership growth and per-member stats, rendered as clean charts.": "Ringkasan server, aktivitas pesan dan voice, pertumbuhan member, dan statistik per member dalam grafik yang rapi.",
+    "Lookups & AI": "Lookup & AI",
+    "Instagram, TikTok, X, Reddit, YouTube, Twitch and GitHub lookups, plus AI chat, image generation and text to speech.": "Lookup Instagram, TikTok, X, Reddit, YouTube, Twitch, dan GitHub, plus chat AI, pembuatan gambar, dan text to speech.",
+    "Simple to use": "Mudah dipakai",
+    "Prefix or slash. Your call.": "Prefix atau slash. Sesukamu.",
+    "The default prefix is": "Prefix default adalah",
+    "and it can be changed per server. Most commands also work as slash commands, with autocomplete and clean permission checks.": "dan bisa diubah per server. Sebagian besar perintah juga berfungsi sebagai slash command, lengkap dengan autocomplete dan pengecekan izin yang rapi.",
+    "Components V2 interface with buttons, menus and modals": "Antarmuka Components V2 dengan tombol, menu, dan modal",
+    "Per-server language, prefix and feature settings": "Pengaturan bahasa, prefix, dan fitur per server",
+    "PostgreSQL-backed storage, tables created on first start": "Penyimpanan PostgreSQL, tabel dibuat saat pertama kali dijalankan",
+    "Free core features, optional Premium extras": "Fitur inti gratis, ekstra Premium opsional",
+    "— every command, one menu": "— semua perintah, satu menu",
+    "— your profile card": "— kartu profilmu",
+    "— your level card": "— kartu levelmu",
+    "— protect the server": "— lindungi server",
+    "— anonymous confession": "— confession anonim",
+    "ready in every server": "siap di setiap server",
+    "Checkout Premium": "Checkout Premium",
+    "Compare plans": "Bandingkan paket",
+    "Make Seki truly yours.": "Jadikan Seki milikmu.",
+    "Unlock the extra layer for servers and users who want more. Custom branding, more room for saved panels, extra welcome channels and stronger economy perks — all without losing the free features.": "Buka lapisan ekstra untuk server dan pengguna yang ingin lebih. Branding kustom, ruang lebih untuk panel tersimpan, channel welcome tambahan, dan bonus ekonomi lebih besar — tanpa kehilangan fitur gratis.",
+    "· see plans & pricing": "· lihat paket & harga",
+    "Get Premium": "Dapatkan Premium",
+    "Premium payments": "Pembayaran Premium",
+    "Card": "Kartu",
+    "Custom bot name, avatar, banner and bio per server": "Nama, avatar, banner, dan bio bot kustom per server",
+    "More saved embeds and containers": "Lebih banyak embed dan container tersimpan",
+    "Extra welcome and farewell channels": "Channel welcome dan farewell tambahan",
+    "More family children": "Anak family lebih banyak",
+    "1.5× economy and no captcha": "Ekonomi 1.5× dan tanpa captcha",
+    "More snapshots": "Snapshot lebih banyak",
+    "Vote for Seki.": "Vote untuk Seki.",
+    "Every vote helps more servers discover Seki and keeps the free features free. Vote on top.gg and come back every 12 hours.": "Setiap vote membantu lebih banyak server menemukan Seki dan menjaga fitur gratis tetap gratis. Vote di top.gg dan kembali setiap 12 jam.",
+    "Vote now": "Vote sekarang",
+    "Good to know": "Perlu diketahui",
+    "Frequently asked questions.": "Pertanyaan yang sering diajukan.",
+    "How do I add Seki to my server?": "Bagaimana cara menambahkan Seki ke server?",
+    "Click “Add to Discord”, choose the server you manage, and authorize the requested permissions. You need Manage Server on that server to invite a bot.": "Klik “Tambahkan ke Discord”, pilih server yang kamu kelola, lalu setujui izin yang diminta. Kamu perlu izin Manage Server di server tersebut untuk mengundang bot.",
+    "What prefix does Seki use?": "Prefix apa yang dipakai Seki?",
+    ". Change it per server with the prefix command. Most features also work as slash commands, so you can keep using": ". Ubah per server dengan perintah prefix. Sebagian besar fitur juga berfungsi sebagai slash command, jadi kamu bisa tetap memakai",
+    "without remembering a prefix.": "tanpa perlu mengingat prefix.",
+    "Does Seki need Administrator?": "Apakah Seki butuh Administrator?",
+    "No. Core commands work with normal permissions. Security features such as antinuke, the permission guard and logging need elevated permissions like View Audit Log, Manage Roles and Ban Members. Grant what you actually use.": "Tidak. Perintah inti berjalan dengan izin normal. Fitur keamanan seperti antinuke, permission guard, dan logging memerlukan izin lebih seperti View Audit Log, Manage Roles, dan Ban Members. Berikan hanya yang kamu pakai.",
+    "Is there a free plan?": "Apakah ada paket gratis?",
+    "Yes. Moderation, community tools, levels, economy, music and analytics are available without Premium. Premium adds custom branding, more saved panels, extra welcome channels and stronger economy perks.": "Ada. Moderasi, alat komunitas, level, ekonomi, musik, dan analitik tersedia tanpa Premium. Premium menambahkan branding kustom, panel tersimpan lebih banyak, channel welcome tambahan, dan bonus ekonomi lebih besar.",
+    "How does Premium payment work?": "Bagaimana pembayaran Premium?",
+    "Premium is paid through the checkout linked from the Premium section. Payment methods are PayPal for English and QRIS for Indonesian. After payment you receive the activation details for your server or user.": "Premium dibayar melalui checkout yang tertaut di bagian Premium. Metode pembayarannya PayPal untuk bahasa Inggris dan QRIS untuk bahasa Indonesia. Setelah pembayaran, kamu menerima detail aktivasi untuk server atau akunmu.",
+    "Music is not playing. What should I check?": "Musik tidak mau diputar. Apa yang harus dicek?",
+    "Music runs through Lavalink. Make sure the music node is configured and reachable, then join a voice channel and use": "Musik berjalan melalui Lavalink. Pastikan node musik sudah dikonfigurasi dan bisa diakses, lalu masuk voice channel dan gunakan",
+    ". If the node is offline, the bot still works — only music is unavailable.": ". Jika node offline, bot tetap berjalan — hanya musik yang tidak tersedia.",
+    "Support server": "Server dukungan",
+    "Support us": "Dukung kami",
+    "Vote on top.gg": "Vote di top.gg",
+    "More": "Lainnya",
+    "Docs": "Dokumentasi",
+    "Account": "Akun",
+    "See plans": "Lihat paket",
+    "Plans": "Paket",
+    "Compare perks": "Bandingkan benefit",
+    "Resources": "Sumber daya",
+    "Privacy Policy": "Kebijakan Privasi",
+    "Terms of Service": "Syarat Layanan",
+    "Back to top": "Kembali ke atas",
+    "Seki. All rights reserved.": "Seki. Hak cipta dilindungi.",
+    "Developed by": "Dikembangkan oleh",
+    "Developed by yamno": "Dikembangkan oleh yamno",
+    "Your all-in-one Discord bot for seamless server management and community engagement.": "Bot Discord serba bisa untuk manajemen server dan komunitas yang mulus."
+  };
+
+  const META = {
+    en: { title: "Seki — Your all-in-one Discord bot", desc: "Seki is a multipurpose Discord bot for moderation, security, levels, economy, music, analytics and community tools." },
+    id: { title: "Seki — Bot Discord serba bisa", desc: "Seki adalah bot Discord serba bisa untuk moderasi, keamanan, level, ekonomi, musik, analitik, dan alat komunitas." }
+  };
+
+  const textNodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent || /^(SCRIPT|STYLE|CODE|PRE)$/.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  const originalText = new Map();
+
+  function applyLang(lang) {
+    if (lang === "id") {
+      for (const node of textNodes) {
+        const raw = node.nodeValue;
+        const key = raw.trim().replace(/\s+/g, " ");
+        if (!Object.prototype.hasOwnProperty.call(ID_TEXT, key)) continue;
+        if (!originalText.has(node)) originalText.set(node, raw);
+        const lead = raw.match(/^\s*/)[0];
+        const trail = raw.match(/\s*$/)[0];
+        node.nodeValue = lead + ID_TEXT[key] + trail;
+      }
+    } else {
+      for (const [node, raw] of originalText) node.nodeValue = raw;
+    }
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", META[lang].desc);
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      const on = btn.dataset.lang === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  if (new URLSearchParams(location.search).get("lang") === "id") applyLang("id");
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Database Models Index
 // Initializes all models and sets up associations
 

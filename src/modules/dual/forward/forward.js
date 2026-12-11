@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · music · forward
 
 const { command } = require('../../../services/music/kit');

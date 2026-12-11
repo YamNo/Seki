@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 
 const fs = require('fs');
 const path = require('path');

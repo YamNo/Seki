@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — ticket lifecycle. Used by the button handler, the /ticket commands and the
 // automation sweeper, so closing from a button, a command or a timer all behave the same.
 

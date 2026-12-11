@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · ,instagram  ·  /instagram   (data from SocialCrawl)
 
 const sc = require('../../../services/socialcrawl');

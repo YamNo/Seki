@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — ,rename is a shortcut for `ticket rename` (works inside ticket channels).
 
 module.exports = {

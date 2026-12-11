@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — unjail @user  (same as: jail release @user)
 
 module.exports = {

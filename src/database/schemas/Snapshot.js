@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Snapshot — a saved copy of a server's structure. `data` is gzip + base64 (assets included).
 
 const { DataTypes } = require('sequelize');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · economy: use
 
 module.exports = require('../../../services/economy/commands').build('use');

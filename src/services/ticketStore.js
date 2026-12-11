@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — tickets: settings, variables and small helpers shared by the setup UI,
 // the interaction handler, the runtime and the automation sweeper.
 

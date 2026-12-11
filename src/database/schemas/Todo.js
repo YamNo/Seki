@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // @namespace: database/models/Todo.js
 // @type: Database Model
 // @assistant chaa & graa

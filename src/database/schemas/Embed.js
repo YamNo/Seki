@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Saved custom embeds (one row per embed per server)
 
 const { DataTypes } = require('sequelize');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Family — marriage proposals and adoption offers (Accept / Decline / Withdraw buttons).
 
 const engine = require('./engine');

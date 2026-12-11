@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw · ,lookup  ·  /lookup   browse released usernames and vanity codes (captcha first)
 
 const { SlashCommandBuilder } = require('discord.js');

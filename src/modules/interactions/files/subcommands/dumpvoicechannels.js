@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : dumpvoicechannels
 
 const {

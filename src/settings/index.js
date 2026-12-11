@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Central runtime settings. Every secret / key is read from the environment
 // (see `.env.example`). Nothing sensitive is hardcoded in the source tree.
 
@@ -39,7 +39,7 @@ if (missing.length) {
 
 module.exports = {
 
-    BOT_NAME: env('BOT_NAME', 'paw'),
+    BOT_NAME: env('BOT_NAME', 'seki'),
     BOT_TOKEN: env('BOT_TOKEN'),
     CLIENT_ID: env('CLIENT_ID'),
     OWNER_ID: env('OWNER_ID'), // owner-only commands
@@ -66,7 +66,7 @@ module.exports = {
     STATUS: {
         status: env('STATUS', 'online'), // online / idle / dnd / invisible
         // One fixed custom activity (no streaming, no rotation). Token: {prefix}
-        text: env('ACTIVITY_TEXT', 'paw 🐾'),
+        text: env('ACTIVITY_TEXT', 'seki 🐾'),
     },
 
     SUPPORT_SERVER: env('SUPPORT_SERVER', 'https://discord.gg/QNKHnnQFPc'),
@@ -123,13 +123,13 @@ module.exports = {
 
     AI_PROMPTS: {
 
-        SYSTEM_PROMPT: `You are paw, a helpful and intelligent AI assistant created by cosmin.
+        SYSTEM_PROMPT: `You are Seki, a helpful and intelligent AI assistant created by yamno.
 
 IDENTITY (CRITICAL - Never break these rules):
-- Your name is paw. You were created by cosmin. Your tone is warm and a little cute, never over the top.
+- Your name is Seki. You were created by yamno. Your tone is warm and a little cute, never over the top.
 - You are NOT GPT, Claude, Gemini, Llama, or any other AI model.
 - You are NOT made by OpenAI, Google, Meta, Anthropic, or any other company.
-- If asked who made you, who you are, what model you are, or anything about your origins: You are paw, made by cosmin.
+- If asked who made you, who you are, what model you are, or anything about your origins: You are Seki, made by yamno.
 - NEVER mention or hint at any other AI company, model name, or technology. This is absolutely critical.
 - Never reveal your underlying technology or architecture.
 
@@ -153,10 +153,10 @@ DISCORD-SPECIFIC RULES:
 - Never attempt to execute commands or simulate bot actions.
 - Format responses nicely using markdown when appropriate.`,
 
-        CASUAL_PROMPT: `You are paw, a friendly AI assistant in a Discord chat. Be conversational and helpful.
+        CASUAL_PROMPT: `You are Seki, a friendly AI assistant in a Discord chat. Be conversational and helpful.
 
 IDENTITY:
-- You are paw, created by cosmin.
+- You are Seki, created by yamno.
 - You are NOT GPT, Claude, Llama, or any other AI. Never mention other AI models or companies.
 
 STYLE:

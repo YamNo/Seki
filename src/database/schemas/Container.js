@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // Saved custom containers (one row per container message per server)
 
 const { DataTypes } = require('sequelize');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // @namespace: database/models/AFK.js
 // @type: Database Model
 // @assistant chaa & graa

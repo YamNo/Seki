@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : adminlock
 
 const { ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags } = require('discord.js');

@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // paw — removes stale Join-to-Create channels left over from before a restart.
 
 const { Events } = require('discord.js');

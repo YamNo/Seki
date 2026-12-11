@@ -1,4 +1,4 @@
-// Developed by Cosmin
+// Developed by yamno
 // module : github
 
 const { SlashCommandBuilder, ContainerBuilder, TextDisplayBuilder, SeparatorBuilder, SeparatorSpacingSize, MessageFlags } = require('discord.js');
