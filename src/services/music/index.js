@@ -14,8 +14,9 @@ function parseNodes() {
     const ports = split(config.LAVALINK.PORTS);
     const passwords = split(config.LAVALINK.PASSWORDS);
     const secures = split(config.LAVALINK.SECURES);
+    const names = split(config.LAVALINK.NAMES);
     return hosts.map((host, i) => ({
-        name: `Node-${i + 1}`,
+        name: names[i] || `Node-${i + 1}`,
         host,
         port: parseInt(ports[i] ?? ports[0], 10) || 2333,
         password: passwords[i] ?? passwords[0] ?? 'youshallnotpass',

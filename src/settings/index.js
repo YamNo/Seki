@@ -55,6 +55,7 @@ module.exports = {
         PORTS: env('LAVALINK_PORTS', '2333'),
         PASSWORDS: env('LAVALINK_PASSWORDS', 'youshallnotpass'),
         SECURES: env('LAVALINK_SECURES', 'false'),
+        NAMES: env('LAVALINK_NAMES', ''),
     },
     MUSIC: {
         DEFAULT_PLATFORM: env('MUSIC_DEFAULT_PLATFORM', 'spsearch'), // spsearch (Spotify, needs the LavaSrc plugin on your Lavalink) | ytsearch | ytmsearch | scsearch. Falls back to ytsearch when nothing is found
