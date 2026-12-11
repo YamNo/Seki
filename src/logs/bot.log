@@ -40,3 +40,13 @@
 [2026-12-11 07:20:05] [OK] Event handlers ready — 24 events · logging, antinuke, automod, welcome, farewell, snipe, jail, verify, twitch, feeds, lookup, economy, games, birthdays, levels, counters, bump reminder
 [2026-12-11 07:20:05] [LOAD] Database connection
 [2026-12-11 07:20:06] [ERR] Database initialization failed: self-signed certificate in certificate chain
+[2026-12-11 07:28:08] [LOAD] Command modules
+[2026-12-11 07:28:08] [OK] Command modules loaded (29 commands)
+[2026-12-11 07:28:08] [LOAD] Prefix command modules
+[2026-12-11 07:28:08] [OK] Prefix command modules loaded (243 commands)
+[2026-12-11 07:28:08] [LOAD] Hybrid command modules
+[2026-12-11 07:28:09] [OK] Hybrid command modules loaded (85 commands)
+[2026-12-11 07:28:09] [LOAD] Event handlers
+[2026-12-11 07:28:09] [OK] Event handlers ready — 24 events · logging, antinuke, automod, welcome, farewell, snipe, jail, verify, twitch, feeds, lookup, economy, games, birthdays, levels, counters, bump reminder
+[2026-12-11 07:28:09] [LOAD] Database connection
+[2026-12-11 07:28:09] [ERR] Database initialization failed: connect ECONNREFUSED 127.0.0.1:5432
