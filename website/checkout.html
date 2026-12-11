@@ -276,11 +276,11 @@
         </div>
         <div class="pay-grid" id="methodList"></div>
         <button class="btn btn-primary btn-block" id="continueBtn" type="button" style="margin-top: 16px;">
-          Continue to secure payment
+          Contact to purchase
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <div class="notice" id="notice" role="alert"></div>
-        <p class="safe-note">You will be redirected to the payment provider. Payment details are never stored on this site.</p>
+        <p class="safe-note">You will be redirected to Discord to arrange payment and activation. Never share card details or passwords in DMs.</p>
       </div>
     </div>
 
@@ -298,12 +298,12 @@
         <ul class="sum-list" id="sumPerks"></ul>
         <div class="sum-rows">
           <div class="sum-row"><span>Plan</span><b id="sumPlan">Server Premium</b></div>
-          <div class="sum-row"><span>Method</span><b id="sumMethod">Card</b></div>
+          <div class="sum-row"><span>Method</span><b id="sumMethod">PayPal</b></div>
           <div class="sum-row sum-total"><span>Total</span><b id="sumTotal">See price</b></div>
         </div>
         <div class="secure-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          Secure checkout · encrypted payment page
+          Secure checkout · manual activation
         </div>
         <div class="pay-pills">
           <span class="pay-pill">PayPal</span>
@@ -347,7 +347,7 @@
     <div class="faq">
       <details class="reveal">
         <summary>Is my payment safe?</summary>
-        <p>Payments are handled by the payment provider. This site never receives or stores payment details.</p>
+        <p>Payments are arranged through Discord. Pay via PayPal or QRIS and send proof. Never share card details, passwords or tokens in DMs.</p>
       </details>
       <details class="reveal">
         <summary>Can I switch plans?</summary>
@@ -355,7 +355,7 @@
       </details>
       <details class="reveal">
         <summary>What if checkout is not configured?</summary>
-        <p>Set the CHECKOUT_LINKS object in checkout.html to your payment links (Stripe, PayPal, etc.). Until then, use the support server.</p>
+        <p>If the button does not open Discord, check the CHECKOUT_LINKS object in checkout.html or use the support server.</p>
       </details>
       <details class="reveal">
         <summary>Where do I activate it?</summary>
@@ -394,6 +394,7 @@
           <h4>Resources</h4>
           <a href="docs.html">Docs</a>
           <a href="account.html">Account</a>
+          <a href="https://dash.sekibot.my.id">Dashboard</a>
           <a href="index.html#faq">FAQ</a>
           <a href="index.html">Back to home</a>
         </div>
@@ -413,20 +414,28 @@
 
 <script>
   const LINKS = {
-    invite: "https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot%20applications.commands",
-    support: "https://discord.gg/YOUR_INVITE"
+    invite: "https://discord.com/oauth2/authorize?client_id=1515174338200866846&scope=bot%20applications.commands&permissions=0",
+    support: "https://discord.com/invite/Nu4a9ytera"
   };
 
   const CHECKOUT_LINKS = {
-    server: { paypal: "", qris: "" },
-    user: { paypal: "", qris: "" },
-    branding: { paypal: "", qris: "" }
+    server: {
+      paypal: "https://discord.com/users/816943973486559304",
+      qris: "https://discord.com/invite/Nu4a9ytera"
+    },
+    user: {
+      paypal: "https://discord.com/users/816943973486559304",
+      qris: "https://discord.com/invite/Nu4a9ytera"
+    },
+    branding: {
+      paypal: "https://discord.com/users/816943973486559304",
+      qris: "https://discord.com/invite/Nu4a9ytera"
+    }
   };
 
   const PRICES = {
-    server: "",
-    user: "",
-    branding: ""
+    en: { server: "$5.99", user: "$2.99", branding: "$2.49" },
+    id: { server: "Rp 59.000", user: "Rp 29.000", branding: "Rp 35.000" }
   };
 
   const PLANS = {
@@ -672,7 +681,8 @@
   function renderPrices() {
     document.querySelectorAll("[data-price-for]").forEach((el) => {
       const code = el.dataset.priceFor;
-      el.textContent = PRICES[code] || t("See price");
+      const price = PRICES[currentLang] && PRICES[currentLang][code];
+      el.textContent = price || t("See price");
     });
   }
 
@@ -681,7 +691,7 @@
     const method = selectedMethod();
     const methodInfo = METHODS[currentLang].find((m) => m.id === method) || METHODS[currentLang][0];
     const plan = PLANS[code];
-    const price = PRICES[code] || t("See price");
+    const price = (PRICES[currentLang] && PRICES[currentLang][code]) || t("See price");
     document.getElementById("sumName").textContent = t(plan.name);
     document.getElementById("sumDesc").textContent = t(plan.desc);
     document.getElementById("sumPlan").textContent = t(plan.name);

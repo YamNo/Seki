@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seki Dashboard</title>
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <div class="login-card">
+    <div class="brand big">
+      <span class="brand-mark"><span>S</span><img src="/icon.svg" alt=""></span>
+      <span>Seki</span>
+    </div>
+    <h1 data-i18n="login.title">Your server, in one place.</h1>
+    <p data-i18n="login.sub">Sign in with Discord to manage Seki, update server settings and check your premium plan.</p>
+    <a class="btn btn-primary" href="/auth/login" data-i18n="login.btn">Continue with Discord</a>
+    <p class="login-note" data-i18n="login.note">We only request your Discord ID and the list of servers you can manage.</p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="brand-mark"><span>S</span><img src="/icon.svg" alt=""></span>
+      <span>Seki <small data-i18n="top.dashboard">Dashboard</small></span>
+    </a>
+    <div class="top-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="id">ID</button>
+      </div>
+      <div class="user">
+        <img id="userAvatar" alt="">
+        <span id="userName"></span>
+      </div>
+      <button class="btn sm" id="logoutBtn" type="button" data-i18n="top.logout">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <input id="guildSearch" class="search" type="search" placeholder="Search server...">
+      <div id="guildList" class="guild-list"></div>
+      <p id="noGuilds" class="muted hidden" data-i18n="top.noGuilds">No servers where you have Manage Server.</p>
+    </aside>
+
+    <main class="main">
+      <div id="empty" class="empty" data-i18n="top.select">Select a server to manage.</div>
+
+      <div id="guildView" class="hidden">
+        <div class="guild-head">
+          <img id="guildIcon" alt="">
+          <div class="guild-title">
+            <h1 id="guildName"></h1>
+            <p id="guildMeta" class="muted"></p>
+          </div>
+          <span id="premiumBadge" class="badge"></span>
+        </div>
+
+        <nav class="tabs" role="tablist">
+          <button type="button" data-tab="overview" class="active" data-i18n="tab.overview">Overview</button>
+          <button type="button" data-tab="settings" data-i18n="tab.settings">Settings</button>
+          <button type="button" data-tab="premium" data-i18n="tab.premium">Premium</button>
+          <button type="button" data-tab="account" data-i18n="tab.account">Account</button>
+          <button type="button" data-tab="activity" data-i18n="tab.activity">Activity</button>
+        </nav>
+
+        <section id="tab-overview" class="tab-panel">
+          <div class="cards">
+            <div class="card">
+              <span class="card-label" data-i18n="overview.prefix">Prefix</span>
+              <b id="ovPrefix">,</b>
+            </div>
+            <div class="card">
+              <span class="card-label" data-i18n="overview.autoReact">AutoReact</span>
+              <b id="ovAutoReact">—</b>
+            </div>
+            <div class="card">
+              <span class="card-label" data-i18n="overview.logging">Logging</span>
+              <b id="ovLogging">—</b>
+            </div>
+            <div class="card">
+              <span class="card-label" data-i18n="overview.premium">Server premium</span>
+              <b id="ovPremium">—</b>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 data-i18n="overview.quick">Quick links</h2>
+            <div class="actions">
+              <a class="btn" id="openDiscord" href="https://discord.com/invite/Nu4a9ytera" target="_blank" rel="noopener" data-i18n="overview.support">Support server</a>
+              <a class="btn" id="openWebsite" href="https://www.sekibot.my.id" target="_blank" rel="noopener" data-i18n="overview.website">Website</a>
+              <a class="btn" id="openPremium" href="https://www.sekibot.my.id/premium.html" target="_blank" rel="noopener" data-i18n="overview.upgrade">Premium plans</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-settings" class="tab-panel hidden">
+          <form id="settingsForm" class="panel">
+            <h2 data-i18n="settings.title">Server settings</h2>
+            <label class="field">
+              <span data-i18n="settings.prefix">Prefix</span>
+              <input id="prefix" name="prefix" maxlength="5" autocomplete="off">
+              <small data-i18n="settings.prefixHint">1–5 characters, no spaces.</small>
+            </label>
+            <div class="toggle-grid">
+              <label class="toggle"><input type="checkbox" id="autoreactEnabled"><span data-i18n="settings.autoReact">AutoReact</span></label>
+              <label class="toggle"><input type="checkbox" id="loggingEnabled"><span data-i18n="settings.logging">Logging</span></label>
+              <label class="toggle"><input type="checkbox" id="welcomeInOn"><span data-i18n="settings.welcomeIn">Welcome messages</span></label>
+              <label class="toggle"><input type="checkbox" id="welcomeOutOn"><span data-i18n="settings.welcomeOut">Farewell messages</span></label>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="common.save">Save changes</button>
+          </form>
+        </section>
+
+        <section id="tab-premium" class="tab-panel hidden">
+          <div class="panel">
+            <h2 data-i18n="premium.title">Premium</h2>
+            <div class="premium-grid">
+              <div class="premium-card">
+                <h3 data-i18n="premium.server">Server Premium</h3>
+                <span id="premServer" class="badge"></span>
+                <p id="premServerUntil" class="muted"></p>
+              </div>
+              <div class="premium-card">
+                <h3 data-i18n="premium.branding">Branding Premium</h3>
+                <span id="premBranding" class="badge"></span>
+                <p id="premBrandingUntil" class="muted"></p>
+              </div>
+              <div class="premium-card">
+                <h3 data-i18n="premium.user">User Premium</h3>
+                <span id="premUser" class="badge"></span>
+                <p id="premUserUntil" class="muted"></p>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://www.sekibot.my.id/premium.html" target="_blank" rel="noopener" data-i18n="premium.compare">Compare plans</a>
+              <a class="btn" href="https://www.sekibot.my.id/checkout.html" target="_blank" rel="noopener" data-i18n="premium.checkout">Checkout</a>
+            </div>
+            <p class="muted small" data-i18n="premium.manual">Premium activation is handled manually via the support server after payment.</p>
+          </div>
+        </section>
+
+        <section id="tab-account" class="tab-panel hidden">
+          <form id="accountForm" class="panel">
+            <h2 data-i18n="account.title">Your account</h2>
+            <label class="field">
+              <span data-i18n="account.language">Bot language</span>
+              <select id="language"></select>
+            </label>
+            <label class="field">
+              <span data-i18n="account.timezone">Timezone</span>
+              <input id="timezone" maxlength="64" autocomplete="off" placeholder="Asia/Jakarta">
+            </label>
+            <label class="field">
+              <span data-i18n="account.afk">AFK ping mode</span>
+              <select id="afkPings">
+                <option value="channel" data-i18n="account.afkChannel">Channel only</option>
+                <option value="dm" data-i18n="account.afkDm">Channel and DM</option>
+                <option value="none" data-i18n="account.afkNone">Nothing</option>
+              </select>
+            </label>
+            <div class="toggle-grid">
+              <label class="toggle"><input type="checkbox" id="allowSnipes"><span data-i18n="account.snipes">Allow snipes</span></label>
+              <label class="toggle"><input type="checkbox" id="allowRoleplay"><span data-i18n="account.roleplay">Allow roleplay</span></label>
+              <label class="toggle"><input type="checkbox" id="lastfmReactions"><span data-i18n="account.lastfm">Last.fm reactions</span></label>
+              <label class="toggle"><input type="checkbox" id="helpSimple"><span data-i18n="account.helpSimple">Simple help menu</span></label>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="common.save">Save changes</button>
+          </form>
+        </section>
+
+        <section id="tab-activity" class="tab-panel hidden">
+          <div class="panel">
+            <h2 data-i18n="activity.title">Recent activity</h2>
+            <table class="audit">
+              <thead>
+                <tr>
+                  <th data-i18n="activity.time">Time</th>
+                  <th data-i18n="activity.user">User</th>
+                  <th data-i18n="activity.action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+            <p id="auditEmpty" class="muted hidden" data-i18n="activity.empty">No activity yet.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
